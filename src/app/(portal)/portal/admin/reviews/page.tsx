@@ -2,6 +2,7 @@ import Link from "next/link";
 import { AdminNav } from "@/components/admin/AdminNav";
 import { requireFounderPage } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
+import { ReviewPreviewThumb, ReviewTeaser } from "@/components/ReviewPreviewMedia";
 import { formatDate, reviewDeskStatus } from "@/lib/utils";
 
 export const metadata = { title: "Reviews · Founder admin" };
@@ -23,6 +24,7 @@ export default async function AdminReviewsPage({
       user: true,
       store: true,
       product: { include: { brand: true } },
+      photos: { orderBy: { sortOrder: "asc" }, take: 1 },
       _count: { select: { photos: true, likes: true, ratings: true } },
     },
     orderBy: { createdAt: "desc" },
@@ -52,6 +54,13 @@ export default async function AdminReviewsPage({
         <ul className="mt-8 divide-y divide-line border border-line">
           {reviews.map((review) => (
             <li key={review.id} className="bg-panel-2 px-4 py-4">
+              <div className="flex gap-3">
+                <ReviewPreviewThumb
+                  photo={review.photos[0] ?? null}
+                  sizes="4.5rem"
+                  className="h-16 w-16 shrink-0 rounded-[10px]"
+                />
+                <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <p className="font-display text-xl">
                   {review.product.strain}{" "}
@@ -66,12 +75,15 @@ export default async function AdminReviewsPage({
                 {formatDate(review.createdAt)} · {review._count.photos} photos · {review._count.likes}{" "}
                 likes · {review._count.ratings} ratings
               </p>
+              <ReviewTeaser notes={review.notes} className="mt-2" />
               <Link
                 href={`/portal/admin/reviews/${review.id}`}
                 className="mt-2 inline-block text-sm text-gold hover:text-gold-bright underline"
               >
                 Edit
               </Link>
+                </div>
+              </div>
             </li>
           ))}
         </ul>

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ModerationActions } from "@/components/ModerationActions";
 import { prisma } from "@/lib/prisma";
 import { requireOwner } from "@/lib/session";
+import { ReviewPreviewThumb } from "@/components/ReviewPreviewMedia";
 import { formatDate, formatPrice, verdictLabel } from "@/lib/utils";
 
 export const metadata = { title: "Moderation" };
@@ -81,6 +82,13 @@ export default async function ModerationPage() {
           <ul className="mt-6 space-y-4">
             {pendingReviews.map((review) => (
               <li key={review.id} className="border border-line bg-panel p-5">
+                <div className="flex items-start gap-3">
+                  <ReviewPreviewThumb
+                    photo={review.photos[0] ?? null}
+                    sizes="5rem"
+                    className="h-20 w-20 shrink-0 rounded-[10px]"
+                  />
+                  <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p className="font-display text-2xl">
@@ -115,6 +123,8 @@ export default async function ModerationPage() {
                     approveLabel="Approve"
                     rejectLabel="Reject"
                   />
+                </div>
+                  </div>
                 </div>
               </li>
             ))}

@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { ReviewPreviewThumb, ReviewTeaser } from "@/components/ReviewPreviewMedia";
 import { ReviewerRatingControl } from "@/components/ReviewerRatingControl";
 import { formatReviewerRating } from "@/lib/rating";
+import type { PreviewPhoto } from "@/lib/review-preview";
 import { isTrustedReview, plural, reviewDeskStatus, verdictLabel } from "@/lib/utils";
 
 type PortalReview = {
@@ -9,9 +11,10 @@ type PortalReview = {
   verdict: string;
   rating: number | null;
   createdAt: Date;
+  notes: string;
   product: { slug: string; strain: string; brand: { name: string } };
   store: { name: string; city: string; state: string } | null;
-  photos: unknown[];
+  photos: PreviewPhoto[];
   likes: unknown[];
   user: { role: string; affiliateStatus: string };
 };
@@ -43,6 +46,7 @@ export function PortalReviewsTable({ reviews }: { reviews: PortalReview[] }) {
             <table className="w-full text-left text-sm">
               <thead className="bg-panel-2 text-[11px] uppercase tracking-[0.16em] text-gold">
                 <tr>
+                  <th className="px-4 py-3 font-medium">Preview</th>
                   <th className="px-4 py-3 font-medium">Strain</th>
                   <th className="px-4 py-3 font-medium">Store</th>
                   <th className="px-4 py-3 font-medium">Verdict</th>
@@ -57,6 +61,16 @@ export function PortalReviewsTable({ reviews }: { reviews: PortalReview[] }) {
                   const trusted = isTrustedReview(review.status, review.user);
                   return (
                     <tr key={review.id}>
+                      <td className="px-4 py-3">
+                        <div className="w-40">
+                          <ReviewPreviewThumb
+                            photo={review.photos[0] ?? null}
+                            sizes="5rem"
+                            className="h-16 w-16 rounded-[10px]"
+                          />
+                          <ReviewTeaser notes={review.notes} className="mt-2" />
+                        </div>
+                      </td>
                       <td className="px-4 py-3">
                         <Link
                           href={`/product/${review.product.slug}`}
@@ -108,7 +122,13 @@ function ReviewCardRow({ review }: { review: PortalReview }) {
   return (
     <li className="border border-line bg-panel p-4">
       <div className="flex items-start justify-between gap-3">
-        <div>
+        <div className="flex min-w-0 items-start gap-3">
+          <ReviewPreviewThumb
+            photo={review.photos[0] ?? null}
+            sizes="4.5rem"
+            className="h-16 w-16 shrink-0 rounded-[10px]"
+          />
+          <div className="min-w-0">
           <Link
             href={`/product/${review.product.slug}`}
             className="font-display text-xl text-cream hover:text-gold-bright"
@@ -118,6 +138,7 @@ function ReviewCardRow({ review }: { review: PortalReview }) {
           <p className="text-xs text-muted mt-1">
             {review.product.brand.name} · {review.store ? `${review.store.name}, ${review.store.city}` : ""}
           </p>
+          </div>
         </div>
         <span
           className={`text-xs tracking-[0.14em] uppercase ${
@@ -127,7 +148,8 @@ function ReviewCardRow({ review }: { review: PortalReview }) {
           {verdictLabel(review.verdict)}
         </span>
       </div>
-      <p className="mt-3 text-sm text-muted">
+      <ReviewTeaser notes={review.notes} className="mt-3" />
+      <p className="mt-2 text-sm text-muted">
         {review.photos.length} {plural(review.photos.length, "photo")} ·{" "}
         {trusted ? `${review.likes.length} ${plural(review.likes.length, "like")}` : "likes not counted"}{" "}
         · {review.rating != null ? formatReviewerRating(review.rating) : "no reviewer rating"}{" "}

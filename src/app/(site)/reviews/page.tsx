@@ -1,10 +1,8 @@
-import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
 import { EmptyState } from "@/components/EmptyState";
 import { ReviewThumbCard } from "@/components/ReviewThumbCard";
 import { PRODUCT_CATEGORIES, parseCategory } from "@/lib/categories";
 import { prisma } from "@/lib/prisma";
-import { reviewGridColumnCounts } from "@/lib/review-grid";
 
 export const metadata = { title: "Reviews" };
 export const dynamic = "force-dynamic";
@@ -36,6 +34,14 @@ export default async function ReviewsPage({
   const filtered = selected
     ? reviews.filter((review) => review.product.category === selected.value)
     : reviews;
+
+  const coverByProduct = new Map<string, (typeof reviews)[number]["photos"][number]>();
+  for (const review of reviews) {
+    const cover = review.photos[0];
+    if (cover && !coverByProduct.has(review.product.slug)) {
+      coverByProduct.set(review.product.slug, cover);
+    }
+  }
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-14 sm:py-16">
@@ -78,9 +84,10 @@ export default async function ReviewsPage({
             )}
           </EmptyState>
         ) : (
-          <ReviewPhotoGrid count={filtered.length}>
+          <div className="review-preview-grid">
             {filtered.map((review, index) => {
               const photo = review.photos[0] ?? null;
+              const fallback = coverByProduct.get(review.product.slug) ?? null;
               return (
                 <ReviewThumbCard
                   key={review.id}
@@ -90,11 +97,13 @@ export default async function ReviewsPage({
                   brand={review.product.brand.name}
                   category={review.product.category}
                   photo={photo}
-                  priority={index < 8}
+                  fallbackPhoto={photo ? null : fallback}
+                  notes={review.notes}
+                  priority={index < 6}
                 />
               );
             })}
-          </ReviewPhotoGrid>
+          </div>
         )}
       </div>
     </div>
@@ -131,30 +140,5 @@ function FilterChip({
         {count}
       </span>
     </Link>
-  );
-}
-
-function ReviewPhotoGrid({
-  count,
-  children,
-}: {
-  count: number;
-  children: ReactNode;
-}) {
-  const cols = reviewGridColumnCounts(count);
-  return (
-    <div
-      className="review-photo-grid"
-      style={
-        {
-          "--review-cols-mobile": String(cols.mobile),
-          "--review-cols-tablet": String(cols.tablet),
-          "--review-cols-desktop": String(cols.desktop),
-          "--review-cols-wide": String(cols.wide),
-        } as CSSProperties
-      }
-    >
-      {children}
-    </div>
   );
 }

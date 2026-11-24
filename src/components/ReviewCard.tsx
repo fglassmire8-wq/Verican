@@ -3,6 +3,8 @@ import { LikeButton } from "@/components/LikeButton";
 import { StarRating } from "@/components/StarRating";
 import { VisitorRating } from "@/components/VisitorRating";
 import { formatReviewerRating, halvesToStars } from "@/lib/rating";
+import { ReviewPreviewThumb } from "@/components/ReviewPreviewMedia";
+import type { PreviewPhoto } from "@/lib/review-preview";
 
 type ReviewCardProps = {
   review: {
@@ -32,6 +34,7 @@ type ReviewCardProps = {
   visitorCount?: number;
   visitorHalves?: number | null;
   interactiveRatings?: boolean;
+  previewPhoto?: PreviewPhoto | null;
 };
 
 export function ReviewCard({
@@ -41,6 +44,7 @@ export function ReviewCard({
   visitorCount = 0,
   visitorHalves = null,
   interactiveRatings = false,
+  previewPhoto = null,
 }: ReviewCardProps) {
   const trusted = isTrustedReview(review.status, review.user);
   const liked = currentUserId
@@ -53,14 +57,23 @@ export function ReviewCard({
         trusted ? "border-line bg-panel" : "border-dashed border-muted/40 bg-panel-2"
       }`}
     >
-      <div className="flex flex-wrap items-center gap-3 justify-between">
-        <div>
+      <div className="flex flex-wrap items-start gap-3 justify-between">
+        <div className="flex min-w-0 items-start gap-3">
+          {previewPhoto ? (
+            <ReviewPreviewThumb
+              photo={previewPhoto}
+              sizes="4.5rem"
+              className="h-16 w-16 shrink-0 rounded-[10px] sm:h-20 sm:w-20"
+            />
+          ) : null}
+          <div className="min-w-0">
           <p className="font-display text-xl text-cream">{review.user.name}</p>
           <p className="text-xs uppercase tracking-[0.18em] text-muted mt-1">
             {trusted ? "Verified affiliate" : "Unverified member review"}
             {review.user.role === "OWNER" ? " · Founder" : ""}
           </p>
           <p className="text-sm text-cream mt-2">Purchased {formatDate(review.createdAt)}</p>
+          </div>
         </div>
         <span
           className={`text-sm tracking-[0.16em] uppercase ${

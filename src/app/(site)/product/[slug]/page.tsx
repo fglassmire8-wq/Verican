@@ -188,6 +188,7 @@ export default async function ProductPage({
               visitorCount={visitorStats.get(review.id)?.count ?? 0}
               visitorHalves={visitorStats.get(review.id)?.visitorHalves ?? null}
               interactiveRatings
+              previewPhoto={review.photos[0] ?? uniquePhotos[0] ?? null}
             />
           ))}
         </div>
@@ -222,6 +223,7 @@ export default async function ProductPage({
                 visitorCount={visitorStats.get(review.id)?.count ?? 0}
                 visitorHalves={visitorStats.get(review.id)?.visitorHalves ?? null}
                 interactiveRatings
+                previewPhoto={review.photos[0] ?? uniquePhotos[0] ?? null}
               />
             ))}
           </div>

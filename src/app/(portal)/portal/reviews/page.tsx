@@ -23,7 +23,7 @@ export default async function PortalReviewsPage() {
           product: { include: { brand: true } },
           store: true,
           likes: true,
-          photos: true,
+          photos: { orderBy: { sortOrder: "asc" } },
         },
         orderBy: { createdAt: "desc" },
       },

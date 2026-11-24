@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { CatalogImage } from "@/components/CatalogImage";
+import { ReviewPreviewThumb, ReviewTeaser } from "@/components/ReviewPreviewMedia";
 import { categoryLabel } from "@/lib/categories";
+import type { PreviewPhoto } from "@/lib/review-preview";
 
 export function ReviewThumbCard({
   number,
@@ -9,6 +10,8 @@ export function ReviewThumbCard({
   brand,
   category,
   photo,
+  fallbackPhoto,
+  notes,
   priority = false,
 }: {
   number: number;
@@ -16,43 +19,39 @@ export function ReviewThumbCard({
   strain: string;
   brand: string;
   category: string;
-  photo?: { path: string; alt: string } | null;
+  photo?: PreviewPhoto | null;
+  fallbackPhoto?: PreviewPhoto | null;
+  notes?: string | null;
   priority?: boolean;
 }) {
   return (
     <Link
       href={`/product/${slug}`}
-      className="review-photo-tile group relative block aspect-square overflow-hidden rounded-[3px] bg-panel-2"
+      className="review-preview-card group flex gap-3 overflow-hidden rounded-[14px] border border-line bg-panel p-2 hover:border-gold/50 sm:flex-col sm:p-0"
       aria-label={`${strain} by ${brand}`}
     >
-      {photo ? (
-        <CatalogImage
-          src={photo.path}
-          alt={photo.alt}
-          fill
+      <div className="relative w-28 shrink-0 sm:w-full">
+        <ReviewPreviewThumb
+          photo={photo}
+          fallbackPhoto={fallbackPhoto}
           priority={priority}
-          className="object-cover"
-          sizes="(max-width: 767px) 33vw, (max-width: 1023px) 20vw, 180px"
+          sizes="(max-width: 639px) 7rem, (max-width: 1023px) 50vw, 33vw"
+          className="aspect-square rounded-[10px] sm:rounded-none sm:rounded-t-[14px]"
         />
-      ) : (
-        <span className="absolute inset-0 flex items-center justify-center px-1 text-center text-[10px] text-muted">
-          No photo yet
+        <span className="absolute left-1.5 top-1.5 z-10 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-[10px] font-bold tabular-nums leading-none text-ink">
+          {number}
         </span>
-      )}
-      <span className="absolute left-1 top-1 z-10 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-[10px] font-bold tabular-nums leading-none text-ink">
-        {number}
-      </span>
-      <span className="absolute right-1 top-1 z-10 max-w-[calc(100%-1.75rem)] truncate rounded bg-black/45 px-1 py-px text-[9px] font-medium uppercase tracking-wide text-white">
-        {categoryLabel(category)}
-      </span>
-      <span className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/75 via-black/40 to-transparent px-1.5 pb-1 pt-6">
-        <span className="block truncate text-[11px] font-semibold leading-tight text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.8)]">
+        <span className="absolute right-1.5 top-1.5 z-10 max-w-[calc(100%-1.75rem)] truncate rounded bg-black/45 px-1 py-px text-[9px] font-medium uppercase tracking-wide text-white">
+          {categoryLabel(category)}
+        </span>
+      </div>
+      <div className="min-w-0 flex-1 py-0.5 pr-1 sm:px-3 sm:pb-3 sm:pt-2">
+        <p className="truncate font-display text-lg leading-tight text-cream group-hover:text-gold-bright">
           {strain}
-        </span>
-        <span className="block truncate text-[9px] leading-tight text-white/85 [text-shadow:0_1px_2px_rgba(0,0,0,0.8)]">
-          {brand}
-        </span>
-      </span>
+        </p>
+        <p className="mt-0.5 truncate text-[11px] uppercase tracking-[0.08em] text-muted">{brand}</p>
+        <ReviewTeaser notes={notes} className="mt-1.5" />
+      </div>
     </Link>
   );
 }

@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { ModerationActions } from "@/components/ModerationActions";
-import { formatDate, formatPrice, plural, verdictLabel } from "@/lib/utils";
+import { ReviewPreviewThumb, ReviewTeaser } from "@/components/ReviewPreviewMedia";
 import type { LeaderboardRow } from "@/lib/affiliates";
+import type { PreviewPhoto } from "@/lib/review-preview";
+import { formatDate, formatPrice, plural, verdictLabel } from "@/lib/utils";
 
 type PendingAffiliate = {
   id: string;
@@ -21,7 +23,7 @@ type PendingReview = {
   user: { name: string };
   product: { strain: string; brand: { name: string } };
   store: { name: string; city: string; state: string } | null;
-  photos: unknown[];
+  photos: PreviewPhoto[];
 };
 
 export function OwnerDesk({
@@ -91,6 +93,13 @@ export function OwnerDesk({
             <ul className="mt-4 space-y-3">
               {pendingReviews.map((review) => (
                 <li key={review.id} className="border border-line bg-panel-2 p-4">
+                  <div className="flex items-start gap-3">
+                    <ReviewPreviewThumb
+                      photo={review.photos[0] ?? null}
+                      sizes="4.5rem"
+                      className="h-16 w-16 shrink-0 rounded-[10px]"
+                    />
+                    <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
                       <p className="font-display text-xl">
@@ -114,9 +123,7 @@ export function OwnerDesk({
                       {verdictLabel(review.verdict)}
                     </span>
                   </div>
-                  <p className="mt-3 text-sm text-cream/80 line-clamp-3 whitespace-pre-wrap">
-                    {review.notes}
-                  </p>
+                  <ReviewTeaser notes={review.notes} className="mt-3" />
                   <div className="mt-3">
                     <ModerationActions
                       endpoint={`/api/moderation/reviews/${review.id}`}
@@ -125,6 +132,8 @@ export function OwnerDesk({
                       approveLabel="Approve"
                       rejectLabel="Reject"
                     />
+                  </div>
+                    </div>
                   </div>
                 </li>
               ))}
