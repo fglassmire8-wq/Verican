@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { PRODUCT_CATEGORIES } from "@/lib/categories";
+import { CoaField } from "@/components/CoaField";
 
 export function SubmitForm() {
   const router = useRouter();
@@ -243,6 +244,7 @@ export function SubmitForm() {
               Use the batch/lot number, not the 1A4… state tracking ID.
             </span>
           </label>
+          <CoaField />
         </div>
       </details>
 

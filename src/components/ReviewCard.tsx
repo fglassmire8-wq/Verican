@@ -22,6 +22,8 @@ type ReviewCardProps = {
     thcaPercent: number | null;
     topTerpene: string | null;
     batchId?: string | null;
+    coaUrl?: string | null;
+    coaFileName?: string | null;
     status: string;
     createdAt: Date;
     rating: number | null;
@@ -145,6 +147,21 @@ export function ReviewCard({
           <div className="sm:col-span-2">
             <dt className="uppercase tracking-widest text-[10px] text-gold">Batch ID</dt>
             <dd>{review.batchId}</dd>
+          </div>
+        ) : null}
+        {review.coaUrl ? (
+          <div className="sm:col-span-2">
+            <dt className="uppercase tracking-widest text-[10px] text-gold">C.O.A.</dt>
+            <dd>
+              <a
+                href={review.coaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gold hover:text-gold-bright underline"
+              >
+                View C.O.A.{review.coaFileName ? ` (${review.coaFileName})` : ""}
+              </a>
+            </dd>
           </div>
         ) : null}
       </dl>

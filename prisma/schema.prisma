@@ -86,6 +86,8 @@ model Review {
   rating      Int?
   photoOnly   Boolean  @default(false)
   batchId     String?
+  coaUrl      String?
+  coaFileName String?
   photos      Photo[]
   likes       Like[]
   ratings     ReviewRating[]

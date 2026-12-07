@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { halvesToStars } from "@/lib/rating";
+import { ReviewCoaEditor } from "@/components/admin/ReviewCoaEditor";
 
 const STATUSES = [
   { value: "APPROVED", label: "Approved" },
@@ -29,6 +30,8 @@ export function ReviewEditForm({
     thcaPercent: number | null;
     topTerpene: string | null;
     batchId: string | null;
+    coaUrl: string | null;
+    coaFileName: string | null;
     rating: number | null;
     createdAt: string;
     store: { name: string; city: string; state: string } | null;
@@ -179,6 +182,11 @@ export function ReviewEditForm({
           Use the batch/lot number, not the 1A4… state tracking ID.
         </span>
       </label>
+      <ReviewCoaEditor
+        reviewId={review.id}
+        coaUrl={review.coaUrl}
+        coaFileName={review.coaFileName}
+      />
       {error ? <p className="text-sm text-dont">{error}</p> : null}
       {saved ? <p className="text-sm text-gold-bright">Saved.</p> : null}
       <button type="submit" disabled={pending} className="border border-gold bg-gold text-ink px-5 py-2.5 text-sm tracking-[0.12em] uppercase disabled:opacity-60">

@@ -10,6 +10,7 @@ import { ProductDetailsBoxes } from "@/components/ProductDetailsBoxes";
 import { isTrustedReview, verdictLabel } from "@/lib/utils";
 import { PhotoGallery } from "@/components/PhotoGallery";
 import { ReviewCard } from "@/components/ReviewCard";
+import { ReviewCoaLink } from "@/components/ReviewCoaLink";
 import { getVisitorStats } from "@/lib/review-ratings";
 import type { Metadata } from "next";
 
@@ -153,6 +154,12 @@ export default async function ProductPage({
         sameBatch={sameBatch}
         reviewerSubmitted={reviewerSubmitted}
         isFounder={isFounder}
+      />
+
+      <ReviewCoaLink
+        coas={product.reviews
+          .filter((review) => review.photoOnly && review.status === "APPROVED" && review.coaUrl)
+          .map((review) => ({ url: review.coaUrl as string, fileName: review.coaFileName }))}
       />
 
       {trusted.length === 0 ? (

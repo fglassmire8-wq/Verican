@@ -9,6 +9,10 @@ const CONTENT_TYPES: Record<string, string> = {
   jpeg: "image/jpeg",
   png: "image/png",
   webp: "image/webp",
+  // C.O.A. files (review lab results)
+  pdf: "application/pdf",
+  heic: "image/heic",
+  heif: "image/heif",
 };
 
 /**

@@ -6,6 +6,7 @@ import { parseStarRating } from "@/lib/rating";
 import { parseCategory } from "@/lib/categories";
 import { isTrustedAffiliate, slugify } from "@/lib/utils";
 import { applySubmittedBatchId, normalizeBatchId } from "@/lib/batch-id";
+import { checkCoaUpload, writeReviewCoa } from "@/lib/coa";
 
 const MAX_PHOTOS = 8;
 const MAX_BYTES = 10 * 1024 * 1024;
@@ -72,6 +73,11 @@ export async function POST(request: Request) {
   }
   if (thcaRaw && !Number.isFinite(thcaPercent)) {
     return NextResponse.json({ error: "THCa % must be a number." }, { status: 400 });
+  }
+
+  const coaCheck = await checkCoaUpload(form.get("coa"));
+  if (!coaCheck.ok) {
+    return NextResponse.json({ error: coaCheck.error }, { status: 400 });
   }
 
   const files = form
@@ -149,6 +155,19 @@ export async function POST(request: Request) {
   // product only when the product does not already have one.
   if (status === "APPROVED" && user.role === "OWNER") {
     await applySubmittedBatchId(product.id, batchId);
+  }
+
+  if (coaCheck.file) {
+    try {
+      const coaUrl = await writeReviewCoa(review.id, coaCheck.file.kind.ext, coaCheck.file.bytes);
+      await prisma.review.update({
+        where: { id: review.id },
+        data: { coaUrl, coaFileName: coaCheck.file.fileName },
+      });
+    } catch (error) {
+      // The review itself is saved; don't fail the submission over the optional file.
+      console.error("C.O.A. upload could not be stored", error);
+    }
   }
 
   if (files.length) {
