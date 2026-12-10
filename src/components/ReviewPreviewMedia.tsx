@@ -17,7 +17,7 @@ export function ReviewPreviewThumb({
 }) {
   const src = previewPhotoForReview(photo, fallbackPhoto);
   return (
-    <div className={`relative overflow-hidden bg-panel-2 ${className}`}>
+    <div className={`gv-media ${className}`}>
       {src ? (
         <CatalogImage
           src={src.path}

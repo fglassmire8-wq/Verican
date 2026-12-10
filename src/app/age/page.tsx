@@ -29,7 +29,7 @@ export default async function AgePage({
           cannabis reviews. Quick check before you come in: are you 21 or older? We are
           not a store and don&apos;t sell cannabis — reviews are user opinions.
         </p>
-        <section className="mt-8 text-left border border-line p-5 space-y-3 text-sm leading-relaxed text-cream/90 max-h-[50vh] overflow-y-auto">
+        <section className="mt-8 text-left rounded-[16px] border border-line bg-panel p-5 space-y-3 text-sm leading-relaxed text-cream/90 max-h-[50vh] overflow-y-auto">
           <h2 className="text-[11px] uppercase tracking-[0.12em] text-gold">Disclaimer</h2>
           <p><strong>Public Information.</strong> All brand-related information appearing on this site consists solely of information previously made publicly available by its owners or by third parties, and has been obtained from publicly accessible websites. This site does not publish confidential, proprietary, or non-public information.</p>
           <p><strong>Photographs.</strong> All photographs published on this site are submitted exclusively by pre-approved affiliates of the site, and each photograph is reviewed and vetted prior to publication.</p>
@@ -57,7 +57,7 @@ export default async function AgePage({
           </div>
         </form>
         {declined ? (
-          <p role="alert" className="mt-4 border border-line p-4 text-sm text-cream leading-relaxed">
+          <p role="alert" className="mt-4 rounded-xl border border-line bg-panel-2 p-4 text-sm text-cream leading-relaxed">
             You must be 21 or older and accept the disclaimer to enter Green Vault.
           </p>
         ) : null}

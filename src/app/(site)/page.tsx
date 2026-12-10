@@ -7,8 +7,8 @@ export default function HomePage() {
   return (
     <div>
       <section className="border-b border-line">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:py-20">
-          <h1 className="font-display text-4xl sm:text-5xl max-w-3xl leading-tight text-cream">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:py-28">
+          <h1 className="font-display text-5xl sm:text-6xl max-w-3xl leading-[1.05] text-cream">
             Third party peer reviews
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-muted leading-relaxed">

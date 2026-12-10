@@ -9,7 +9,7 @@ export function PhotoGallery({ photos }: { photos: Photo[] }) {
   const [index, setIndex] = useState(0);
   if (!photos.length) {
     return (
-      <div className="aspect-[4/5] border border-line bg-panel flex items-center justify-center px-6 text-center">
+      <div className="aspect-[4/5] rounded-[14px] border border-line bg-panel flex items-center justify-center px-6 text-center">
         <p className="text-sm text-muted">No photo on the public reviews yet.</p>
       </div>
     );
@@ -18,7 +18,7 @@ export function PhotoGallery({ photos }: { photos: Photo[] }) {
 
   return (
     <div>
-      <div className="relative aspect-[4/5] bg-panel-2 border border-line overflow-hidden">
+      <div className="gv-media aspect-[4/5] border border-line">
         <CatalogImage
           src={current.path}
           alt={current.alt}
@@ -35,7 +35,7 @@ export function PhotoGallery({ photos }: { photos: Photo[] }) {
               key={photo.path}
               type="button"
               onClick={() => setIndex(i)}
-              className={`relative aspect-square overflow-hidden border ${
+              className={`gv-media aspect-square rounded-[10px] border-2 ${
                 i === index ? "border-gold" : "border-line"
               }`}
               aria-label={photo.alt}

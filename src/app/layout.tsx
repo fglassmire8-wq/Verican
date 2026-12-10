@@ -1,26 +1,12 @@
 import type { Metadata } from "next";
-import { Chewy, Inter, Nunito } from "next/font/google";
+import { Inter } from "next/font/google";
 import { Providers } from "@/components/Providers";
 import { getSiteOrigin, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "@/lib/site";
 import "./globals.css";
 
-const nunito = Nunito({
-  subsets: ["latin"],
-  weight: ["600", "700", "800", "900"],
-  variable: "--font-nunito",
-  display: "swap",
-});
-
-const chewy = Chewy({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-bubble",
-  display: "swap",
-});
-
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  // Variable font: every weight from one file.
   variable: "--font-inter",
   display: "swap",
 });
@@ -58,8 +44,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${nunito.variable} ${chewy.variable} ${inter.variable} antialiased bg-ink text-cream`}>
+    <html lang="en" className={inter.variable}>
+      <body className="antialiased bg-ink text-cream">
         <Providers>{children}</Providers>
       </body>
     </html>

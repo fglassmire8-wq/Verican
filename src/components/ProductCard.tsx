@@ -31,9 +31,9 @@ export function ProductCard({
   return (
     <Link
       href={`/product/${slug}`}
-      className="group block border border-line bg-panel hover:border-gold/50 transition-colors"
+      className="group block overflow-hidden border border-line bg-panel hover:border-gold/50 transition-colors"
     >
-      <div className="relative aspect-[4/5] bg-panel-2 overflow-hidden">
+      <div className="gv-media aspect-[4/5] rounded-none">
         {photo ? (
           <CatalogImage
             src={photo.path}

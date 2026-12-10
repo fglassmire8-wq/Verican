@@ -3,19 +3,19 @@ const TIERS = [
     name: "Bronze",
     req: "Starting tier: your first approved review",
     perk: "Profile badge, and your reviews show on the site.",
-    accent: "#b0703c",
+    accent: "#d98a4e",
   },
   {
     name: "Silver",
     req: "10 approved reviews",
     perk: "Silver badge, and your reviews are featured higher in categories.",
-    accent: "#8a8f98",
+    accent: "#b4bcc8",
   },
   {
     name: "Gold",
     req: "25 approved reviews",
     perk: "Gold badge, and first in line for brand partner perks and discounts as they become available.",
-    accent: "#c99a1e",
+    accent: "#f2b84b",
   },
 ];
 

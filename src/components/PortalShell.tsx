@@ -26,12 +26,12 @@ export function PortalShell({
     href === "/portal" ? pathname === "/portal" : pathname.startsWith(href);
 
   return (
-    <div className="portal-shell min-h-screen bg-white md:flex">
-      <aside className="md:w-64 md:shrink-0 md:min-h-screen bg-navy text-white md:sticky md:top-0 md:h-screen flex flex-col">
+    <div className="portal-shell min-h-screen bg-ink md:flex">
+      <aside className="md:w-64 md:shrink-0 md:min-h-screen bg-panel border-r border-line text-white md:sticky md:top-0 md:h-screen flex flex-col">
         <div className="px-5 py-4 md:py-6 flex items-center justify-between md:block">
           <Link href="/portal" className="block">
             <span className="block text-lg font-extrabold tracking-tight text-white">Green Vault</span>
-            <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-[#93c5fd]">
+            <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-gold">
               Affiliates
             </span>
           </Link>

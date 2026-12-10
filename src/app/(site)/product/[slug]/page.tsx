@@ -135,7 +135,7 @@ export default async function ProductPage({
     : [];
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12">
+    <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
       <h1 className="font-display text-4xl sm:text-5xl">{product.strain}</h1>
       <p className="mt-2 text-muted text-sm">
         {categoryLabel(product.category)}

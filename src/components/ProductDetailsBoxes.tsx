@@ -83,7 +83,7 @@ export function ProductDetailsBoxes({
           <input name="brandName" defaultValue={brandName} placeholder="Brand unknown" className={fieldClass} />
         </label>
       ) : (
-        <p className="mt-2">{brandName}</p>
+        <p className="mt-2 text-lg font-semibold text-navy">{brandName}</p>
       )}
       {meta ? <p className="mt-1 text-sm text-muted">{meta}</p> : null}
     </section>
@@ -98,7 +98,7 @@ export function ProductDetailsBoxes({
           <input name="strain" defaultValue={strain} required className={fieldClass} />
         </label>
       ) : (
-        <p className="mt-2">{strain}</p>
+        <p className="mt-2 text-lg font-semibold text-navy">{strain}</p>
       )}
       {isFounder || displayLineage ? (
         <div className="mt-3">
@@ -158,7 +158,7 @@ export function ProductDetailsBoxes({
           </span>
         </label>
       ) : (
-        <p className="mt-2">{batchId}</p>
+        <p className="mt-2 text-lg font-semibold text-navy">{batchId}</p>
       )}
       {sameBatchNote}
       {isFounder && !batchId && reviewerSubmitted.length ? (

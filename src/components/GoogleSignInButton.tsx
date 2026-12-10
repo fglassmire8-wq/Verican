@@ -37,7 +37,7 @@ export function GoogleSignInButton({ callbackUrl }: { callbackUrl: string }) {
         setPending(true);
         void signIn("google", { callbackUrl });
       }}
-      className="flex w-full items-center justify-center gap-3 rounded bg-white px-4 py-2.5 text-sm font-medium text-[#1f1f1f] border border-[#747775] hover:bg-[#f8f9fa] disabled:opacity-60"
+      className="flex w-full items-center justify-center gap-3 rounded-full bg-[#131314] px-4 py-2.5 text-sm font-medium text-[#e3e3e3] border border-[#8e918f] hover:bg-[#1f1f20] disabled:opacity-60"
       style={{ fontFamily: "Roboto, Arial, sans-serif", height: 40 }}
     >
       <GoogleLogo />

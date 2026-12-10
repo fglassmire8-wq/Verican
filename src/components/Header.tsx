@@ -10,16 +10,16 @@ export async function Header() {
   const signedIn = Boolean(user);
 
   return (
-    <header className="border-b border-line bg-ink/90 backdrop-blur-sm sticky top-0 z-40">
+    <header className="border-b border-line bg-ink/80 backdrop-blur-md sticky top-0 z-40">
       <div className="mx-auto max-w-6xl px-4 py-4 flex items-center gap-3 min-h-[76px]">
         <HeaderMenu className="md:hidden">
           <NavLinks isOwner={isOwner} signedIn={signedIn} />
         </HeaderMenu>
-        <Link href="/" className="font-display text-2xl sm:text-3xl leading-none">
+        <Link href="/" className="font-display text-xl sm:text-2xl font-extrabold tracking-tight leading-none">
           Green Vault, NJ
         </Link>
         <nav
-          className="ml-auto hidden md:flex items-center gap-5 text-sm"
+          className="ml-auto hidden md:flex items-center gap-7 text-sm"
           aria-label="Main"
         >
           <NavLinks isOwner={isOwner} signedIn={signedIn} />
