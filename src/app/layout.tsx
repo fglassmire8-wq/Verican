@@ -46,6 +46,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={inter.variable}>
       <body className="antialiased bg-ink text-cream">
+        {/* Open-vault interior photo behind every inner page. Hidden on the homepage,
+            which keeps its own vault-door background. Decorative only. */}
+        <div className="inner-vault-bg" aria-hidden="true" />
         <Providers>{children}</Providers>
       </body>
     </html>
