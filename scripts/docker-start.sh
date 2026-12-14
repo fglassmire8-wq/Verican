@@ -22,6 +22,20 @@ mkdir -p "$UPLOAD_DIR"
 
 SCHEMA="$(node scripts/prisma-provider.mjs)"
 
+# One-time safety copy of the SQLite file before the Product.labelState migration runs.
+# Only for file: databases, only if the file exists, never overwrites, and never blocks boot.
+case "$DATABASE_URL" in
+  file:/*)
+    DB_FILE="${DATABASE_URL#file:}"
+    DB_FILE="${DB_FILE%%\?*}"
+    if [ -f "$DB_FILE" ] && [ ! -e "$DB_FILE.bak-pre-label-state" ]; then
+      cp "$DB_FILE" "$DB_FILE.bak-pre-label-state" \
+        && echo "db backup written: $DB_FILE.bak-pre-label-state" \
+        || echo "db backup skipped (copy failed)"
+    fi
+    ;;
+esac
+
 npx prisma migrate deploy --schema="$SCHEMA"
 npx prisma generate --schema="$SCHEMA"
 # First boot only: seed Francis + MAX A/C when User is empty.
