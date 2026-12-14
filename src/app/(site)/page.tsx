@@ -1,13 +1,20 @@
 import Link from "next/link";
 import { AffiliateTiers } from "@/components/AffiliateTiers";
+import { HomeFeaturedReviews } from "@/components/HomeFeaturedReviews";
 import { HomeReviewTeasers } from "@/components/HomeReviewTeasers";
-import { getHomepageReviewCards } from "@/lib/homepage-reviews";
+import { HOMEPAGE_FEATURED_SLUGS } from "@/lib/homepage-featured.config";
+import { getFeaturedReviewCards, getHomepageReviewCards, HOMEPAGE_REVIEW_LIMIT } from "@/lib/homepage-reviews";
 import { getSession } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [session, cards] = await Promise.all([getSession(), getHomepageReviewCards()]);
+  const [session, cards, featured] = await Promise.all([
+    getSession(),
+    // The three featured reviews are shown in the Affiliate Program box, so they are left out here.
+    getHomepageReviewCards(HOMEPAGE_REVIEW_LIMIT, HOMEPAGE_FEATURED_SLUGS),
+    getFeaturedReviewCards(),
+  ]);
   const signedIn = Boolean(session?.user?.id);
 
   return (
@@ -47,6 +54,7 @@ export default async function HomePage() {
                   <h2 className="font-display text-2xl text-gold-bright">Affiliate Program</h2>
                   <p className="mt-2 text-muted">Become an affiliate. Sign up here.</p>
                   <AffiliateTiers compact />
+                  <HomeFeaturedReviews cards={featured} signedIn={signedIn} />
                   <Link
                     href="/affiliate"
                     className="mt-4 inline-block border border-gold bg-gold text-ink px-5 py-2.5 text-sm tracking-[0.12em] uppercase"

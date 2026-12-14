@@ -318,3 +318,38 @@ body:has(.home-vault) footer {
   .home-review-card { transition: none; }
   .home-review-card:hover { transform: none; }
 }
+
+/* Homepage featured reviews (in the Affiliate Program box, where the tier cards used to sit) */
+.home-featured { margin-top: 1rem; }
+.home-featured-label {
+  margin-bottom: 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.home-featured-grid {
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+@media (min-width: 640px) {
+  .home-featured-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+}
+.home-featured-card {
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--color-line);
+  background: var(--color-panel-2);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+  cursor: pointer;
+}
+.home-featured-card:hover { transform: translateY(-2px); border-color: rgba(61, 220, 132, 0.55); }
+.home-featured-thumb { width: 100%; aspect-ratio: 4 / 3; }
+.home-featured-coa { margin-top: 0.4rem; padding: 0 0.25rem; font-size: 0.75rem; }
+@media (prefers-reduced-motion: reduce) {
+  .home-featured-card { transition: none; }
+  .home-featured-card:hover { transform: none; }
+}
