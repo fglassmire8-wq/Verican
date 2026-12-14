@@ -1,0 +1,282 @@
+[
+  {
+    "slug": "4-kings-og-14g-premium-indica",
+    "state": null,
+    "evidence": "Label (INSA-style 'FLWP-4 KINGS OG-14G') shows only 'Packaged By / Shipped By: PASA…US' codes; no state text legible. (Restore, Philadelphia sticker is the dispensary, ignored.)"
+  },
+  {
+    "slug": "814-fireworks-flower-3-5g",
+    "state": "PA",
+    "evidence": "Cresco 814 Fireworks Flower 3.5G: 'Permit # GP-6012-17 Cresco Yeltrah PO Box 202 Brookville, PA 15825'"
+  },
+  {
+    "slug": "afghan-kush-indica-7g",
+    "state": "NJ",
+    "evidence": "Roman Brothers Cannabis Incorporated, '101 Pleasant Ave, Absecon NJ 08201', License C000386"
+  },
+  {
+    "slug": "animal-face-rythm",
+    "state": null,
+    "evidence": "Rythm Animal Face cart label: 'Batch ID PR.261014C', 'Ingredients: Medical Marijuana Extract'; no state named. (Hint only: 'PR.' batch prefix matches the PA labels.)"
+  },
+  {
+    "slug": "animal-face-small-flower-indica",
+    "state": null,
+    "evidence": "GTI Rythm 7g jar label cut off on the right; no state text visible."
+  },
+  {
+    "slug": "animal-mntz-animal-cookies-x-sinmint-cookies-indica-28g",
+    "state": "PA",
+    "evidence": "'Cultivated & Packaged by: ETHOS PA, 150 Solar Drive, Fairless Hills, PA 19030, Permit CR08-GP19-1404'; 'contains Medical Marijuana'"
+  },
+  {
+    "slug": "animal-star-cookies",
+    "state": "NJ",
+    "evidence": "'Illicit Gardens NJ, LLC Lic # C000329, 144 RT 94 Lafayette, NJ 07848'"
+  },
+  {
+    "slug": "anthologie-white-widow-flower-14g-hybrid",
+    "state": "NJ",
+    "evidence": "'Cultivated by: MPX NJ, 11 Devins Lane, Pleasantville, NJ 08232', License # MC000401 & C000196"
+  },
+  {
+    "slug": "arancello-flower-3-5g",
+    "state": "NJ",
+    "evidence": "'Fresh Grow LLC, 15 World's Fair Drive, Somerset, NJ 08873', License # C000186"
+  },
+  {
+    "slug": "blue-dream-blueberry-x-super-silver-haze-sativa-3-5g",
+    "state": null,
+    "evidence": "Label: 'Batch ID PR.260707O', 'for medical use only ... per state law'; no state named. (Hint only: same layout/'PR.' prefix as the PA Ethos/Ilera labels.)"
+  },
+  {
+    "slug": "baked-potato-kush-hybrid-3-5g",
+    "state": "NJ",
+    "evidence": "'Fresh Grow LLC, 15 World's Fair Drive, Somerset, NJ, 08873', License # C000186"
+  },
+  {
+    "slug": "cap-junky-14g-premium-hybrid",
+    "state": null,
+    "evidence": "INSA-style label with only 'Packed By / Shipped By: PASA…US' codes; no state text."
+  },
+  {
+    "slug": "cap-junky-grown-rogue",
+    "state": "NJ",
+    "evidence": "'ABCO Green State, LLC, License #: C000077, 1425 Grandview Ave, West Deptford, NJ 08096'"
+  },
+  {
+    "slug": "cap-junky-green-lightning",
+    "state": null,
+    "evidence": "Green Lightning label shows 'License: C000…354' but no state text; label partly cut off/peeled."
+  },
+  {
+    "slug": "chaos-kush-flower-3-5g",
+    "state": "PA",
+    "evidence": "Cresco Chaos Kush: 'Permit # GP-6012-17 Cresco Yeltrah PO Box 202 Brookville, PA 15825'"
+  },
+  {
+    "slug": "cheetah-1g-live-rosin-vape-10gs-dark-green",
+    "state": "PA",
+    "evidence": "'Whole Plants LLC IN07-GP18-3015, 113 N 8th Avenue, Lebanon, PA 17046'"
+  },
+  {
+    "slug": "cheetah-2g-live-resin-vape-dream-n-sour-black",
+    "state": "PA",
+    "evidence": "'Whole Plants LLC IN07-GP18-3015, 113 N 8th Avenue, Lebanon, PA 17046' (Restore Philadelphia sticker ignored, dispensary)"
+  },
+  {
+    "slug": "cheetah-yuck-mouth-live-resin-1g-dark-green",
+    "state": "NJ",
+    "evidence": "Product label: 'Cultivated by: MPX NJ, 11 Devins Lane, Pleasantville, NJ 08232', License # MM000208 / M000115 (Cottonmouth Runnemede sticker ignored, dispensary)"
+  },
+  {
+    "slug": "chem-scout-87-pre-pack-mixed-buds-14g-good-green-hybrid",
+    "state": "NJ",
+    "evidence": "'GTI - New Jersey, 105 Bilby Rd, Hackettstown, NJ 07840', Lic: C000281"
+  },
+  {
+    "slug": "cookies-cheetah-piss-x-georgia-pie-9-14g",
+    "state": "NJ",
+    "evidence": "'Fresh Grow LLC, 15 World's Fair Drive, Somerset, NJ, 08873', License # C000186"
+  },
+  {
+    "slug": "cookies-vienna-14g-baked-alaska-x-georgia-pie",
+    "state": "NJ",
+    "evidence": "'Fresh Grow LLC, 15 World's Fair Drive, Somerset, NJ, 08873', License # C000186"
+  },
+  {
+    "slug": "dark-matter-3-5g",
+    "state": null,
+    "evidence": "INSA-style jar label ('FLWP-DARK MATTER-3.5G') shows only 'Packed By / Shipped By: PASA…US'; no state text."
+  },
+  {
+    "slug": "dirty-taxi-reserves-flower-indica-3-5g",
+    "state": "NJ",
+    "evidence": "'TerrAscend New Jersey, 130 Old Denville Road, Boonton NJ 07005', License # MC000406 / NJ.TerrAscend.com"
+  },
+  {
+    "slug": "fresh-sb-gary-x-mac-3-5g",
+    "state": "NJ",
+    "evidence": "'Fresh Grow LLC, 15 World's Fair Drive, Somerset, NJ, 08873', License # C000186"
+  },
+  {
+    "slug": "frosted-jungle-smalls-7g",
+    "state": null,
+    "evidence": "Strane Stash/Holistic Industries label: 'Ingredients: Medical Marijuana', Lot AR1LSTRCK…; no state named."
+  },
+  {
+    "slug": "funk-bomb-premium-smalls-14g-sativa",
+    "state": "NJ",
+    "evidence": "'The Fireplace New Jersey LLC, 801 Philadelphia Ave, Egg Harbor City, NJ 08215', License # C000018"
+  },
+  {
+    "slug": "girl-scout-cookies-green-lightning",
+    "state": null,
+    "evidence": "Green Lightning label: 'License: C000354', no state text."
+  },
+  {
+    "slug": "gogurts-rythm",
+    "state": null,
+    "evidence": "Rythm jar label photos show potency/terpene panel only; no state text."
+  },
+  {
+    "slug": "gras-cap-junky-flower-14g-indica",
+    "state": "PA",
+    "evidence": "'AES Compassionate Care LLC // 1086 Wayne Ave, Chambersburg, PA 17201 // GP-3023-17', 'for medicinal use only'"
+  },
+  {
+    "slug": "jersey-diesel",
+    "state": "NJ",
+    "evidence": "3rd & Main label small print: 'LOVEGROW CO LLC / 10 Eagle Ave. / Mount Holly, NJ 08060 / 609-491-4080' (Cuzzie's Camden NJ sticker is the dispensary, ignored). Fine print, slightly soft."
+  },
+  {
+    "slug": "jet-fuel-og-pen-live-resin-2000mg-rythm-hybrid",
+    "state": "NJ",
+    "evidence": "'GTI - New Jersey, 105 Bilby Rd, Hackettstown, NJ 07840', Lic: M000003"
+  },
+  {
+    "slug": "jet-fuel-og-small-flower-7g-hybrid",
+    "state": null,
+    "evidence": "Rythm jar label cut off; potency panel only, no state text."
+  },
+  {
+    "slug": "joint-custody",
+    "state": null,
+    "evidence": "Photos show lid art and a partly visible Fresh-Grow-style label ('...-0188' phone fragment); address/state cut off."
+  },
+  {
+    "slug": "la-kush-cke-14g-premium-hybrid",
+    "state": null,
+    "evidence": "INSA-style label with only 'Packed By / Shipped By: PASA…US' codes; no state text."
+  },
+  {
+    "slug": "la-kush-cke-2-0-14g-premium-hybrid",
+    "state": null,
+    "evidence": "INSA-style label with only 'Packed By / Shipped By: PASA…US' codes; no state text."
+  },
+  {
+    "slug": "mac-1-28g-premium-hybrid",
+    "state": null,
+    "evidence": "INSA-style label with only 'Packed By / Shipped By: PASA…US' codes; no state text."
+  },
+  {
+    "slug": "max-ac",
+    "state": "NJ",
+    "evidence": "'Illicit Gardens NJ, LLC Lic # C000329, 144 RT 94 Lafayette, NJ 07848'"
+  },
+  {
+    "slug": "moonraker-14g-premium-indica",
+    "state": null,
+    "evidence": "INSA-style label with only 'Packed By / Shipped By: PASA…US' codes; no state text."
+  },
+  {
+    "slug": "mrmlade-strane",
+    "state": null,
+    "evidence": "Only photo is a bud in fingers; no label visible. (Store listing 'Liberty, Philadelphia' is not label evidence.)"
+  },
+  {
+    "slug": "mx-fln-indica-14g",
+    "state": "PA",
+    "evidence": "'Ilera Healthcare, LLC | Permit#: GP-3010-17, 3786 N. Hess Road Waterfall, PA 16689', TerrAscend, Ingredients: Medical Marijuana"
+  },
+  {
+    "slug": "omg-pre-pack-mixed-buds-7g-good-green-hybrid",
+    "state": "NJ",
+    "evidence": "'GTI - New Jersey, 105 Bilby Rd, Hackettstown, NJ 07840', Lic: C000281"
+  },
+  {
+    "slug": "ocifer-1-hickory-hash-grassroots",
+    "state": "PA",
+    "evidence": "'AES Compassionate Care LLC // 1086 Wayne Ave, Chambersburg, PA 17201 // GP-3023-17'"
+  },
+  {
+    "slug": "swampwater-fumez-garcia-hand-picked",
+    "state": null,
+    "evidence": "GHP label: 'Ingredients: Medical Marijuana', Lot AR1LGHPRG…; no state named."
+  },
+  {
+    "slug": "sour-dubb-x-tmz-hybrid",
+    "state": null,
+    "evidence": "Only a Rythm jar front label (strain/dates); no state text."
+  },
+  {
+    "slug": "swamp-water-fumez-7g-indica",
+    "state": null,
+    "evidence": "Label: 'Batch ID PR.251223B'; only the edge of the back text is visible ('ETH…', '150', 'FAIR…', 'PER…'), no state legible. (Hint only: looks like the Ethos PA address block.)"
+  },
+  {
+    "slug": "tropical-thunderfunk-ozone",
+    "state": null,
+    "evidence": "Ozone label: 'License: C000002/MC000002', no state text."
+  },
+  {
+    "slug": "tahiti-midnight",
+    "state": null,
+    "evidence": "Only the jar's artwork ('Tahiti Midnight', 'Pie Co') is visible; no label text."
+  },
+  {
+    "slug": "thai-wedding-cake",
+    "state": "NJ",
+    "evidence": "'PKG BY: Garden Greens, LLC 3665 N Mill Road, Vineland NJ 08360', LIC #: C000017-LIC"
+  },
+  {
+    "slug": "toad-venom-smalls-5g",
+    "state": null,
+    "evidence": "niche. Smalls label: batch F411-T5, no state text."
+  },
+  {
+    "slug": "unknown-strain",
+    "state": null,
+    "evidence": "Green Lightning label: 'License: C000354', no state text."
+  },
+  {
+    "slug": "velcroz-mixed-buds-flower-14g-hybrid",
+    "state": null,
+    "evidence": "GTI Rythm Velcroz label: batch VZ250929F, no state text (right side cut off)."
+  },
+  {
+    "slug": "vybz-14g-premium-hybrid",
+    "state": null,
+    "evidence": "INSA-style label with only 'Packed By / Shipped By: PASA…US' codes; no state text."
+  },
+  {
+    "slug": "wedding-c-3-5g",
+    "state": null,
+    "evidence": "INSA-style jar label (photos 1 and 7) with only 'Packed By / Shipped By: PASA…US' codes; no state text."
+  },
+  {
+    "slug": "white-iverson-indica-3-5g",
+    "state": null,
+    "evidence": "Kind Tree label: 'LICENSE#: C000006, MC000406', no state word. (Hint only: same license numbers as the TerrAscend New Jersey label on Dirty Taxi.)"
+  },
+  {
+    "slug": "z-x-zikigai-test-kitchen-leftovers",
+    "state": "NJ",
+    "evidence": "'PKG BY: Garden Greens, LLC 3665 N. Mill Road, Vineland, NJ 08360', LIC #: C000017-LIC"
+  },
+  {
+    "slug": "zips-miracle-alien-cookies-28g",
+    "state": "NJ",
+    "evidence": "'Fresh Grow LLC, 15 World's Fair Drive, Somerset, NJ, 08873', License # C000186"
+  }
+]

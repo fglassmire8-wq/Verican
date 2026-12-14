@@ -55,6 +55,8 @@ model Product {
   category String   @default("FLOWER")
   lineage  String?
   batchId  String?
+  // State printed on the product LABEL ("NJ" / "PA"); null = not confirmed.
+  labelState String?
   reviews  Review[]
 
   @@unique([strain, brandId])

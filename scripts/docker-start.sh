@@ -33,6 +33,8 @@ node scripts/publish-thai-wedding-cake.mjs
 node scripts/publish-nov15-photos.mjs
 # Idempotent: fill Product.batchId from confirmed label photos when empty.
 node scripts/apply-batch-ids.mjs
+# Idempotent: set Product.labelState (state printed on the label) by slug; only that column.
+node scripts/apply-label-states.mjs
 
 if [ "$#" -gt 0 ]; then
   exec "$@"

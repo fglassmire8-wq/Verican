@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/session";
 import { categoryLabel } from "@/lib/categories";
+import { labelStateName } from "@/lib/label-state";
 import { publicLineage } from "@/lib/product-lineage";
 import { archivedLineageFor } from "@/lib/strain-genetics";
 import { batchIdKey } from "@/lib/batch-id";
@@ -139,6 +140,7 @@ export default async function ProductPage({
       <h1 className="font-display text-4xl sm:text-5xl">{product.strain}</h1>
       <p className="mt-2 text-muted text-sm">
         {categoryLabel(product.category)}
+        {labelStateName(product.labelState) ? ` · ${labelStateName(product.labelState)} label` : ""}
         {photoOnlySize ? ` · ${photoOnlySize}` : ""}
       </p>
       <ProductDetailsBoxes
