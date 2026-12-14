@@ -51,7 +51,7 @@ function NavLinks({
         </Link>
       )}
       <Link href="/reviews" className="bubble-nav">
-        Reviews
+        The Vault
       </Link>
       <Link href="/portal/submit" className="bubble-nav">
         Add a review

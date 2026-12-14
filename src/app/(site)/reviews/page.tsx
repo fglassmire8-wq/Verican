@@ -4,7 +4,7 @@ import { ReviewThumbCard } from "@/components/ReviewThumbCard";
 import { PRODUCT_CATEGORIES, parseCategory } from "@/lib/categories";
 import { prisma } from "@/lib/prisma";
 
-export const metadata = { title: "Reviews" };
+export const metadata = { title: "The Vault" };
 export const dynamic = "force-dynamic";
 
 export default async function ReviewsPage({
@@ -45,7 +45,7 @@ export default async function ReviewsPage({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-14 sm:py-16">
-      <h1 className="font-display text-4xl">Reviews</h1>
+      <h1 className="font-display text-4xl">The Vault</h1>
       <p className="mt-3 text-muted max-w-2xl">
         Every approved, public review on Green Vault, newest first.
       </p>
@@ -69,7 +69,7 @@ export default async function ReviewsPage({
             {selected ? (
               <>Nothing in {selected.label} yet.{" "}
                 <Link href="/reviews" className="text-gold hover:text-gold-bright underline">
-                  See all reviews
+                  See all of The Vault
                 </Link>
                 .
               </>
