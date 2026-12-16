@@ -23,6 +23,7 @@ model User {
   createdAt       DateTime        @default(now())
   reviews         Review[]
   likes           Like[]
+  comments        ReviewComment[]
   strainGeneticsUpdates StrainGenetics[]        @relation("StrainGeneticsUpdatedBy")
   strainGeneticsHistory StrainGeneticsHistory[] @relation("StrainGeneticsHistoryAddedBy")
 }
@@ -93,6 +94,21 @@ model Review {
   photos      Photo[]
   likes       Like[]
   ratings     ReviewRating[]
+  comments    ReviewComment[]
+}
+
+/// Public note under a review. Anyone can read it. Posting is limited to
+/// verified affiliates (see canPostReviewComment). No replies or queue.
+model ReviewComment {
+  id        String   @id @default(cuid())
+  reviewId  String
+  review    Review   @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  body      String
+  createdAt DateTime @default(now())
+
+  @@index([reviewId])
 }
 
 model ReviewRating {

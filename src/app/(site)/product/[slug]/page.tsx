@@ -8,12 +8,29 @@ import { archivedLineageFor } from "@/lib/strain-genetics";
 import { batchIdKey } from "@/lib/batch-id";
 import { ProductPhotoEditor } from "@/components/admin/ProductPhotoEditor";
 import { ProductDetailsBoxes } from "@/components/ProductDetailsBoxes";
-import { isTrustedReview, verdictLabel } from "@/lib/utils";
+import { isTrustedAffiliate, isTrustedReview, verdictLabel } from "@/lib/utils";
+import type { PublicReviewComment } from "@/lib/review-comments";
 import { PhotoGallery } from "@/components/PhotoGallery";
 import { ReviewCard } from "@/components/ReviewCard";
 import { ReviewCoaLink } from "@/components/ReviewCoaLink";
 import { getVisitorStats } from "@/lib/review-ratings";
 import type { Metadata } from "next";
+
+function publicComments(
+  comments: {
+    id: string;
+    body: string;
+    createdAt: Date;
+    user: { name: string; role: string; affiliateStatus: string };
+  }[],
+): PublicReviewComment[] {
+  return comments.map((comment) => ({
+    id: comment.id,
+    body: comment.body,
+    createdAt: comment.createdAt.toISOString(),
+    user: comment.user,
+  }));
+}
 
 function productShareDescription(strain: string, brand: string) {
   return `User opinions of ${strain} by ${brand}. Independent 21+ reviews. Green Vault is not a store and does not sell cannabis.`;
@@ -79,6 +96,12 @@ export default async function ProductPage({
           store: true,
           photos: { orderBy: { sortOrder: "asc" } },
           likes: true,
+          comments: {
+            orderBy: { createdAt: "asc" },
+            include: {
+              user: { select: { name: true, role: true, affiliateStatus: true } },
+            },
+          },
         },
         orderBy: { createdAt: "desc" },
       },
@@ -111,6 +134,7 @@ export default async function ProductPage({
     ? null
     : await archivedLineageFor(product.strain);
   const isFounder = session?.user?.role === "OWNER";
+  const canComment = Boolean(session?.user?.id && isTrustedAffiliate(session.user));
   const manageReview =
     product.reviews.find((review) => review.photoOnly) ?? product.reviews[0] ?? null;
   const photoOnlySize = product.reviews.find((review) => review.photoOnly && review.amount)?.amount ?? "";
@@ -198,6 +222,8 @@ export default async function ProductPage({
               visitorHalves={visitorStats.get(review.id)?.visitorHalves ?? null}
               interactiveRatings
               previewPhoto={review.photos[0] ?? uniquePhotos[0] ?? null}
+              comments={publicComments(review.comments)}
+              canComment={canComment}
             />
           ))}
         </div>
@@ -233,6 +259,8 @@ export default async function ProductPage({
                 visitorHalves={visitorStats.get(review.id)?.visitorHalves ?? null}
                 interactiveRatings
                 previewPhoto={review.photos[0] ?? uniquePhotos[0] ?? null}
+                comments={publicComments(review.comments)}
+                canComment={canComment}
               />
             ))}
           </div>
