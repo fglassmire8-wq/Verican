@@ -1,9 +1,11 @@
 import { formatDate, formatPrice, isTrustedReview, verdictLabel } from "@/lib/utils";
 import { LikeButton } from "@/components/LikeButton";
+import { ReviewComments } from "@/components/ReviewComments";
 import { StarRating } from "@/components/StarRating";
 import { VisitorRating } from "@/components/VisitorRating";
 import { formatReviewerRating, halvesToStars } from "@/lib/rating";
 import { ReviewPreviewThumb } from "@/components/ReviewPreviewMedia";
+import type { PublicReviewComment } from "@/lib/review-comments";
 import type { PreviewPhoto } from "@/lib/review-preview";
 
 type ReviewCardProps = {
@@ -37,6 +39,8 @@ type ReviewCardProps = {
   visitorHalves?: number | null;
   interactiveRatings?: boolean;
   previewPhoto?: PreviewPhoto | null;
+  comments?: PublicReviewComment[];
+  canComment?: boolean;
 };
 
 export function ReviewCard({
@@ -47,6 +51,8 @@ export function ReviewCard({
   visitorHalves = null,
   interactiveRatings = false,
   previewPhoto = null,
+  comments,
+  canComment = false,
 }: ReviewCardProps) {
   const trusted = isTrustedReview(review.status, review.user);
   const liked = currentUserId
@@ -208,6 +214,10 @@ export function ReviewCard({
           interactive={interactiveRatings}
         />
       </div>
+
+      {comments ? (
+        <ReviewComments reviewId={review.id} comments={comments} canComment={canComment} />
+      ) : null}
     </article>
   );
 }
