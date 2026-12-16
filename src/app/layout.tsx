@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Inter } from "next/font/google";
 import { Providers } from "@/components/Providers";
 import { getSiteOrigin, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "@/lib/site";
 import "./globals.css";
+
+// Google Analytics 4 measurement ID for greenvaultnj.com.
+const GA_MEASUREMENT_ID = "G-E1ZD150EM7";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -50,6 +54,17 @@ export default function RootLayout({
             which keeps its own vault-door background. Decorative only. */}
         <div className="inner-vault-bg" aria-hidden="true" />
         <Providers>{children}</Providers>
+        {/* Google Analytics 4 (gtag.js), loaded on every page. */}
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="ga4-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA_MEASUREMENT_ID}');`}
+        </Script>
       </body>
     </html>
   );
