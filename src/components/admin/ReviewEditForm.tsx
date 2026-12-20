@@ -34,6 +34,7 @@ export function ReviewEditForm({
     coaFileName: string | null;
     rating: number | null;
     createdAt: string;
+    photoOnly?: boolean;
     store: { name: string; city: string; state: string } | null;
   };
 }) {
@@ -56,7 +57,7 @@ export function ReviewEditForm({
       body: JSON.stringify({
         notes: form.get("notes"),
         amount: form.get("amount"),
-        price: form.get("price"),
+        price: String(form.get("price") ?? "").trim() === "" ? 0 : form.get("price"),
         priceIncludesTax: form.get("priceIncludesTax") === "on",
         pricePerGram: pricePerGramRaw === "" ? null : pricePerGramRaw,
         verdict: form.get("verdict"),
@@ -95,16 +96,22 @@ export function ReviewEditForm({
     <form onSubmit={onSubmit} className="space-y-4">
       <label className="block text-sm">
         <span className="text-[11px] uppercase tracking-[0.16em] text-gold">Notes</span>
-        <textarea name="notes" defaultValue={review.notes} rows={6} required className="mt-1 w-full bg-panel border border-line px-3 py-2" />
+        <textarea name="notes" defaultValue={review.notes} rows={6} required={!review.photoOnly} className="mt-1 w-full bg-panel border border-line px-3 py-2" />
       </label>
+      {review.photoOnly ? (
+        <p className="text-sm text-muted">
+          Saving written text publishes this as a written review on the product page.
+          Leave this blank to keep it photo-only.
+        </p>
+      ) : null}
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block text-sm">
           <span className="text-[11px] uppercase tracking-[0.16em] text-gold">Amount</span>
-          <input name="amount" defaultValue={review.amount} required className="mt-1 w-full bg-panel border border-line px-3 py-2" />
+          <input name="amount" defaultValue={review.amount} className="mt-1 w-full bg-panel border border-line px-3 py-2" />
         </label>
         <label className="block text-sm">
           <span className="text-[11px] uppercase tracking-[0.16em] text-gold">Price (dollars)</span>
-          <input name="price" type="number" step="0.01" min="0" defaultValue={(review.priceCents / 100).toFixed(2)} required className="mt-1 w-full bg-panel border border-line px-3 py-2" />
+          <input name="price" type="number" step="0.01" min="0" defaultValue={review.priceCents ? (review.priceCents / 100).toFixed(2) : ""} className="mt-1 w-full bg-panel border border-line px-3 py-2" />
         </label>
         <label className="block text-sm">
           <span className="text-[11px] uppercase tracking-[0.16em] text-gold">Price per gram (dollars)</span>
@@ -116,7 +123,8 @@ export function ReviewEditForm({
         </label>
         <label className="block text-sm">
           <span className="text-[11px] uppercase tracking-[0.16em] text-gold">Verdict</span>
-          <select name="verdict" defaultValue={review.verdict} className="mt-1 w-full bg-panel border border-line px-3 py-2">
+          <select name="verdict" defaultValue={review.verdict === "BUY" || review.verdict === "DONT_BUY" ? review.verdict : ""} className="mt-1 w-full bg-panel border border-line px-3 py-2">
+            <option value="">None yet</option>
             <option value="BUY">BUY</option>
             <option value="DONT_BUY">DON&apos;T BUY</option>
           </select>

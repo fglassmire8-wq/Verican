@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/session";
@@ -14,6 +15,7 @@ import { PhotoGallery } from "@/components/PhotoGallery";
 import { ReviewCard } from "@/components/ReviewCard";
 import { ReviewCoaLink } from "@/components/ReviewCoaLink";
 import { getVisitorStats } from "@/lib/review-ratings";
+import { canEditReview, reviewEditPath } from "@/lib/review-edit";
 import type { Metadata } from "next";
 
 function publicComments(
@@ -135,6 +137,10 @@ export default async function ProductPage({
     : await archivedLineageFor(product.strain);
   const isFounder = session?.user?.role === "OWNER";
   const canComment = Boolean(session?.user?.id && isTrustedAffiliate(session.user));
+  const editor = session?.user?.id
+    ? { id: session.user.id, role: session.user.role }
+    : null;
+  const photoOnlyReviews = product.reviews.filter((review) => review.photoOnly);
   const manageReview =
     product.reviews.find((review) => review.photoOnly) ?? product.reviews[0] ?? null;
   const photoOnlySize = product.reviews.find((review) => review.photoOnly && review.amount)?.amount ?? "";
@@ -224,10 +230,29 @@ export default async function ProductPage({
               previewPhoto={review.photos[0] ?? uniquePhotos[0] ?? null}
               comments={publicComments(review.comments)}
               canComment={canComment}
+              editHref={
+                canEditReview(editor, review) ? reviewEditPath(product.slug, review.id) : null
+              }
             />
           ))}
         </div>
       </div>
+
+      {photoOnlyReviews.some((review) => canEditReview(editor, review)) ? (
+        <div className="mt-6 flex flex-wrap gap-3">
+          {photoOnlyReviews
+            .filter((review) => canEditReview(editor, review))
+            .map((review) => (
+              <Link
+                key={review.id}
+                href={reviewEditPath(product.slug, review.id)}
+                className="border border-gold px-4 py-2 text-sm tracking-[0.12em] uppercase text-gold hover:bg-gold hover:text-ink"
+              >
+                Edit review
+              </Link>
+            ))}
+        </div>
+      ) : null}
 
       {isFounder && manageReview ? (
         <ProductPhotoEditor
@@ -261,6 +286,9 @@ export default async function ProductPage({
                 previewPhoto={review.photos[0] ?? uniquePhotos[0] ?? null}
                 comments={publicComments(review.comments)}
                 canComment={canComment}
+                editHref={
+                  canEditReview(editor, review) ? reviewEditPath(product.slug, review.id) : null
+                }
               />
             ))}
           </div>
