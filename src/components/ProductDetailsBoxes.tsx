@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { LABEL_STATES, parseLabelState } from "@/lib/label-state";
 
 const fieldClass = "mt-1 w-full bg-panel border border-line px-3 py-2 text-sm";
 const boxClass = "border border-line bg-panel-2 p-4 rounded-[14px]";
@@ -24,6 +25,7 @@ export function ProductDetailsBoxes({
   batchId,
   sameBatch,
   reviewerSubmitted,
+  labelState,
   isFounder,
 }: {
   productId: string;
@@ -37,6 +39,7 @@ export function ProductDetailsBoxes({
   batchId: string | null;
   sameBatch: { slug: string; strain: string }[];
   reviewerSubmitted: string[];
+  labelState: string | null;
   isFounder: boolean;
 }) {
   const router = useRouter();
@@ -63,6 +66,7 @@ export function ProductDetailsBoxes({
         strain: String(form.get("strain") || ""),
         lineage: String(form.get("lineage") || ""),
         batchId: String(form.get("batchId") || ""),
+        labelState: String(form.get("labelState") || ""),
       }),
     });
     const json = (await res.json().catch(() => null)) as { error?: string } | null;
@@ -169,6 +173,27 @@ export function ProductDetailsBoxes({
     </section>
   ) : null;
 
+  const confirmedLabelState = parseLabelState(labelState) ?? "";
+  const labelStateBox = isFounder ? (
+    <section className={boxClass}>
+      <p className={labelClass}>Label state</p>
+      <label className="block mt-2 text-sm">
+        <span className="sr-only">Label state</span>
+        <select name="labelState" defaultValue={confirmedLabelState} className={fieldClass}>
+          <option value="">Not confirmed</option>
+          {LABEL_STATES.map((state) => (
+            <option key={state.value} value={state.value}>
+              {state.label}
+            </option>
+          ))}
+        </select>
+        <span className="block mt-1 text-xs text-muted">
+          State printed on the package label. The Vault groups this product by this value, not the store.
+        </span>
+      </label>
+    </section>
+  ) : null;
+
   if (!isFounder) {
     return (
       <div className="mt-4 grid gap-3 max-w-xl">
@@ -184,6 +209,7 @@ export function ProductDetailsBoxes({
       {brandBox}
       {strainBox}
       {batchBox}
+      {labelStateBox}
       {error ? <p className="text-sm text-dont">{error}</p> : null}
       <button
         type="submit"

@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { labelStateName, normalizeLabelState, parseLabelState } from "./label-state";
+import { labelStateName, normalizeLabelState, parseLabelState, parseLabelStateUpdate } from "./label-state";
 
 describe("label state", () => {
   it("parses slugs and codes", () => {
@@ -16,5 +16,16 @@ describe("label state", () => {
   it("names states", () => {
     assert.equal(labelStateName("PA"), "Pennsylvania");
     assert.equal(labelStateName(null), null);
+  });
+  it("accepts owner picker values and clears not confirmed", () => {
+    assert.deepEqual(parseLabelStateUpdate("NJ"), { ok: true, labelState: "NJ" });
+    assert.deepEqual(parseLabelStateUpdate("pa"), { ok: true, labelState: "PA" });
+    assert.deepEqual(parseLabelStateUpdate(""), { ok: true, labelState: null });
+    assert.deepEqual(parseLabelStateUpdate(null), { ok: true, labelState: null });
+    assert.deepEqual(parseLabelStateUpdate("Not confirmed"), { ok: true, labelState: null });
+  });
+  it("rejects unknown owner picker values", () => {
+    const result = parseLabelStateUpdate("NY");
+    assert.equal(result.ok, false);
   });
 });

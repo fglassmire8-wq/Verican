@@ -25,3 +25,24 @@ export function labelStateName(value: string | null | undefined): string | null 
 export function labelStateSlug(value: LabelStateValue): string {
   return LABEL_STATES.find((s) => s.value === value)!.slug;
 }
+
+const UNCONFIRMED_KEYS = new Set(["", "unconfirmed", "not confirmed", "not-confirmed", "unknown"]);
+
+export type LabelStateUpdateResult =
+  | { ok: true; labelState: LabelStateValue | null }
+  | { ok: false; error: string };
+
+/**
+ * Parse an owner-submitted label state. Empty / "Not confirmed" clears it.
+ * Only NJ, PA, or not confirmed are accepted.
+ */
+export function parseLabelStateUpdate(input: unknown): LabelStateUpdateResult {
+  if (input == null) return { ok: true, labelState: null };
+  const raw = String(input).trim();
+  if (UNCONFIRMED_KEYS.has(raw.toLowerCase())) return { ok: true, labelState: null };
+  const parsed = parseLabelState(raw);
+  if (!parsed) {
+    return { ok: false, error: "Choose Not confirmed, New Jersey, or Pennsylvania." };
+  }
+  return { ok: true, labelState: parsed };
+}

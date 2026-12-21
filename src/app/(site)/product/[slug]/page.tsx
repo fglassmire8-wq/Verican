@@ -185,6 +185,7 @@ export default async function ProductPage({
         batchId={product.batchId}
         sameBatch={sameBatch}
         reviewerSubmitted={reviewerSubmitted}
+        labelState={product.labelState}
         isFounder={isFounder}
       />
 
