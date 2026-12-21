@@ -2,9 +2,9 @@ import Link from "next/link";
 import { GreenVaultWordmark } from "@/components/GreenVaultWordmark";
 import { HomeBentoGrid } from "@/components/HomeBentoGrid";
 import { HomeFeaturedReviews } from "@/components/HomeFeaturedReviews";
-import { HomeReviewTeasers } from "@/components/HomeReviewTeasers";
-import { HOMEPAGE_FEATURED_SLUGS } from "@/lib/homepage-featured.config";
-import { getFeaturedReviewCards, getHomepageReviewCards, HOMEPAGE_REVIEW_LIMIT } from "@/lib/homepage-reviews";
+import { HomeReviewColumn } from "@/components/HomeReviewColumn";
+import { HomeReviewsProvider } from "@/components/HomeReviewsProvider";
+import { getHomepageWrittenReviewPools } from "@/lib/homepage-reviews";
 import { getHomepageVaultStats } from "@/lib/homepage-stats";
 import { vaultStatusLabel } from "@/lib/homepage-status";
 import { getSession } from "@/lib/session";
@@ -12,11 +12,9 @@ import { getSession } from "@/lib/session";
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [session, cards, featured, stats] = await Promise.all([
+  const [session, pools, stats] = await Promise.all([
     getSession(),
-    // Featured reviews sit in the showcase, so they are left out of the teaser row.
-    getHomepageReviewCards(HOMEPAGE_REVIEW_LIMIT, HOMEPAGE_FEATURED_SLUGS),
-    getFeaturedReviewCards(),
+    getHomepageWrittenReviewPools(),
     getHomepageVaultStats(),
   ]);
   const signedIn = Boolean(session?.user?.id);
@@ -60,44 +58,47 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          <div className="home-bottom-grid">
-            <section className="home-featured-panel" aria-labelledby="home-featured-heading">
-              <div className="home-panel-head">
-                <h2 id="home-featured-heading">Featured Reviews</h2>
-                <Link href="/reviews">See all of The Vault</Link>
-              </div>
-              {featured.length ? (
-                <HomeFeaturedReviews cards={featured} signedIn={signedIn} hideLabel />
-              ) : (
-                <p className="home-empty-note">Featured reviews appear here once those products have an approved review.</p>
-              )}
-              {cards.length ? (
-                <div className="home-teaser-block">
-                  <h3>From The Vault</h3>
-                  <HomeReviewTeasers cards={cards} signedIn={signedIn} />
+          <HomeReviewsProvider
+            featuredPool={pools.featured}
+            teaserPool={pools.teasers}
+            signedIn={signedIn}
+          >
+            <div className="home-bottom-grid">
+              <section className="home-featured-panel" aria-labelledby="home-featured-heading">
+                <div className="home-panel-head">
+                  <h2 id="home-featured-heading">Featured Reviews</h2>
+                  <Link href="/reviews">See all of The Vault</Link>
                 </div>
-              ) : null}
-            </section>
+                {pools.featured.length ? (
+                  <HomeFeaturedReviews hideLabel />
+                ) : (
+                  <p className="home-empty-note">
+                    Featured reviews appear here once an approved written review is in The Vault.
+                  </p>
+                )}
+                <HomeReviewColumn />
+              </section>
 
-            <aside className="home-about-panel" aria-labelledby="home-about-heading">
-              <h2 id="home-about-heading">Independent Reviews.</h2>
-              <p>
-                Green Vault publishes independent 21+ cannabis reviews with real photos and honest
-                notes from New Jersey and Pennsylvania. This is not a store. There is no cart.
-              </p>
-              <p>
-                Check a photo and a review before you buy a sealed package at a dispensary.
-              </p>
-              <div className="home-about-actions">
-                <Link href="/reviews" className="home-pill-btn">
-                  The Vault
-                </Link>
-                <Link href="/portal/submit" className="home-pill-btn">
-                  Add a Review
-                </Link>
-              </div>
-            </aside>
-          </div>
+              <aside className="home-about-panel" aria-labelledby="home-about-heading">
+                <h2 id="home-about-heading">Independent Reviews.</h2>
+                <p>
+                  Green Vault publishes independent 21+ cannabis reviews with real photos and honest
+                  notes from New Jersey and Pennsylvania. This is not a store. There is no cart.
+                </p>
+                <p>
+                  Check a photo and a review before you buy a sealed package at a dispensary.
+                </p>
+                <div className="home-about-actions">
+                  <Link href="/reviews" className="home-pill-btn">
+                    The Vault
+                  </Link>
+                  <Link href="/portal/submit" className="home-pill-btn">
+                    Add a Review
+                  </Link>
+                </div>
+              </aside>
+            </div>
+          </HomeReviewsProvider>
         </section>
       </div>
     </div>

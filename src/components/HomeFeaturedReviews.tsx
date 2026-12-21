@@ -3,27 +3,24 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CatalogImage } from "@/components/CatalogImage";
+import { useHomeReviews } from "@/components/HomeReviewsProvider";
 import { StarRating } from "@/components/StarRating";
 import type { FeaturedReviewCard } from "@/lib/homepage-reviews";
 
 /**
- * Hand-picked featured reviews (see src/lib/homepage-featured.config.ts).
+ * Featured written reviews on the homepage.
  *
- * Signed-in visitors follow a card to /product/<slug>. Signed-out visitors get
- * the same friendly sign-up prompt as the "From The Vault" cards (sign-in
- * returns them to the product page). Fields that a review does not have are
- * simply left out.
+ * The visible trio is chosen from approved written reviews, shuffled after
+ * hydration, and rotated while the visitor is on the page. Hover or focus
+ * inside this section pauses rotation. Signed-in visitors follow a card to
+ * /product/<slug>. Signed-out visitors get the same friendly sign-up prompt as
+ * the "From The Vault" cards. Fields that a review does not have are left out.
  */
-export function HomeFeaturedReviews({
-  cards,
-  signedIn,
-  hideLabel = false,
-}: {
-  cards: FeaturedReviewCard[];
-  signedIn: boolean;
-  hideLabel?: boolean;
-}) {
+export function HomeFeaturedReviews({ hideLabel = false }: { hideLabel?: boolean }) {
+  const { featuredVisible: cards, signedIn, setFeaturedPaused } = useHomeReviews();
   const [openId, setOpenId] = useState<string | null>(null);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -44,10 +41,31 @@ export function HomeFeaturedReviews({
     };
   }, [openId]);
 
+  useEffect(() => {
+    if (openId && !cards.some((card) => card.id === openId)) setOpenId(null);
+  }, [cards, openId]);
+
+  useEffect(() => {
+    setFeaturedPaused(hovered || focused || Boolean(openId));
+    return () => setFeaturedPaused(false);
+  }, [hovered, focused, openId, setFeaturedPaused]);
+
   if (!cards.length) return null;
 
   return (
-    <div ref={rootRef} className="home-featured" aria-label="Featured reviews">
+    <div
+      ref={rootRef}
+      className="home-featured"
+      aria-label="Featured reviews"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocusCapture={() => setFocused(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node)) {
+          setFocused(false);
+        }
+      }}
+    >
       {hideLabel ? null : <p className="home-featured-label">Featured reviews</p>}
       <div className="home-featured-grid">
         {cards.map((card) => (
@@ -115,9 +133,7 @@ function FeaturedCard({
         ) : null}
         {card.text ? (
           <p className="mt-2 whitespace-pre-line text-sm leading-snug text-cream/85">{card.text}</p>
-        ) : (
-          <p className="mt-2 text-sm text-muted">No written review yet</p>
-        )}
+        ) : null}
         {card.dispensary ? (
           <p className="mt-2 text-xs text-muted">
             <span className="uppercase tracking-widest text-[10px] text-gold">Bought</span> {card.dispensary}
