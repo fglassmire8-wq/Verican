@@ -3,6 +3,7 @@ import { requireConfirm, requireFounderApi } from "@/lib/admin-auth";
 import { deleteReviewAndFiles } from "@/lib/admin-reviews";
 import { prisma } from "@/lib/prisma";
 import { parseCategory } from "@/lib/categories";
+import { parseLabelStateUpdate } from "@/lib/label-state";
 import { normalizeLineage } from "@/lib/product-lineage";
 import { normalizeBatchId } from "@/lib/batch-id";
 import { upsertStrainGenetics } from "@/lib/strain-genetics";
@@ -61,6 +62,11 @@ export async function PATCH(request: NextRequest, context: { params: Promise<{ i
     if (!batch.ok) return NextResponse.json({ error: batch.error }, { status: 400 });
     data.batchId = batch.batchId;
   }
+  if (body.labelState !== undefined) {
+    const labelState = parseLabelStateUpdate(body.labelState);
+    if (!labelState.ok) return NextResponse.json({ error: labelState.error }, { status: 400 });
+    data.labelState = labelState.labelState;
+  }
   let updated;
   try {
     updated = await prisma.product.update({ where: { id }, data });
@@ -79,7 +85,10 @@ export async function PATCH(request: NextRequest, context: { params: Promise<{ i
     });
     if (!archived.ok) return NextResponse.json({ error: archived.error }, { status: 400 });
   }
-  return NextResponse.json({ ok: true, product: { id: updated.id, slug: updated.slug } });
+  return NextResponse.json({
+    ok: true,
+    product: { id: updated.id, slug: updated.slug, labelState: updated.labelState },
+  });
 }
 
 export async function DELETE(request: NextRequest, context: { params: Promise<{ id: string }> }) {
