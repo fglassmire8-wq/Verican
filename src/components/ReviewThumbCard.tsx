@@ -27,7 +27,7 @@ export function ReviewThumbCard({
   return (
     <Link
       href={`/product/${slug}`}
-      className="review-preview-card group flex gap-3 overflow-hidden rounded-[16px] border border-line bg-panel p-2 hover:border-gold/50 sm:flex-col sm:p-0"
+      className="review-preview-card group flex gap-3 overflow-hidden rounded-[18px] border border-white/10 bg-panel/80 p-2 hover:border-gold/60 sm:flex-col sm:p-0"
       aria-label={`${strain} by ${brand}`}
     >
       <div className="relative w-28 shrink-0 sm:w-full">

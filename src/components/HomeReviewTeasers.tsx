@@ -121,7 +121,7 @@ function TeaserCard({
   );
 
   const cardClass =
-    "home-review-card group flex w-full gap-3 rounded-[16px] border border-line bg-panel p-3 text-left sm:gap-4 sm:p-4";
+    "home-review-card group flex w-full gap-3 rounded-[16px] border border-white/10 bg-panel/80 p-3 text-left sm:gap-4 sm:p-4";
 
   return (
     <div className="relative">

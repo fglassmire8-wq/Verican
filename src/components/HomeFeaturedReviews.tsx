@@ -17,9 +17,11 @@ import type { FeaturedReviewCard } from "@/lib/homepage-reviews";
 export function HomeFeaturedReviews({
   cards,
   signedIn,
+  hideLabel = false,
 }: {
   cards: FeaturedReviewCard[];
   signedIn: boolean;
+  hideLabel?: boolean;
 }) {
   const [openId, setOpenId] = useState<string | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -46,7 +48,7 @@ export function HomeFeaturedReviews({
 
   return (
     <div ref={rootRef} className="home-featured" aria-label="Featured reviews">
-      <p className="home-featured-label">Featured reviews</p>
+      {hideLabel ? null : <p className="home-featured-label">Featured reviews</p>}
       <div className="home-featured-grid">
         {cards.map((card) => (
           <FeaturedCard

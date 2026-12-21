@@ -38,7 +38,7 @@ export function HeaderMenu({
         aria-expanded={open}
         aria-controls="site-menu"
         onClick={() => setOpen((o) => !o)}
-        className="flex h-10 w-10 flex-col items-center justify-center gap-[5px] rounded-lg hover:bg-panel-2"
+        className="flex h-10 w-10 flex-col items-center justify-center gap-[5px] rounded-full border border-white/10 bg-white/5 hover:bg-white/10"
       >
         <span className="block h-[2px] w-6 rounded bg-navy" />
         <span className="block h-[2px] w-6 rounded bg-navy" />
@@ -50,7 +50,7 @@ export function HeaderMenu({
           onClick={(e) => {
             if ((e.target as HTMLElement).closest("a,button")) setOpen(false);
           }}
-          className="absolute left-0 mt-2 w-60 rounded-xl border border-line bg-panel p-4 flex flex-col items-start gap-3 text-sm shadow-lg"
+          className="absolute left-0 mt-2 w-60 rounded-2xl border border-white/10 bg-[#0b1014]/95 p-4 flex flex-col items-start gap-3 text-sm shadow-lg backdrop-blur-md"
         >
           {children}
         </nav>
