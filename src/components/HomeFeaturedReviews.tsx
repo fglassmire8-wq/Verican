@@ -8,7 +8,7 @@ import { StarRating } from "@/components/StarRating";
 import type { FeaturedReviewCard } from "@/lib/homepage-reviews";
 
 /**
- * Featured written reviews in the homepage Affiliate Program box.
+ * Featured written reviews on the homepage.
  *
  * The visible trio is chosen from approved written reviews, shuffled after
  * hydration, and rotated while the visitor is on the page. Hover or focus
@@ -16,7 +16,7 @@ import type { FeaturedReviewCard } from "@/lib/homepage-reviews";
  * /product/<slug>. Signed-out visitors get the same friendly sign-up prompt as
  * the "From The Vault" cards. Fields that a review does not have are left out.
  */
-export function HomeFeaturedReviews() {
+export function HomeFeaturedReviews({ hideLabel = false }: { hideLabel?: boolean }) {
   const { featuredVisible: cards, signedIn, setFeaturedPaused } = useHomeReviews();
   const [openId, setOpenId] = useState<string | null>(null);
   const [hovered, setHovered] = useState(false);
@@ -66,7 +66,7 @@ export function HomeFeaturedReviews() {
         }
       }}
     >
-      <p className="home-featured-label">Featured reviews</p>
+      {hideLabel ? null : <p className="home-featured-label">Featured reviews</p>}
       <div className="home-featured-grid">
         {cards.map((card) => (
           <FeaturedCard

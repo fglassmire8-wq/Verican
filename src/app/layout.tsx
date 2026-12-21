@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Inter } from "next/font/google";
+import { Inter, Oswald } from "next/font/google";
 import { Providers } from "@/components/Providers";
 import { getSiteOrigin, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "@/lib/site";
 import "./globals.css";
@@ -12,6 +12,13 @@ const inter = Inter({
   subsets: ["latin"],
   // Variable font: every weight from one file.
   variable: "--font-inter",
+  display: "swap",
+});
+
+const oswald = Oswald({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-oswald",
   display: "swap",
 });
 
@@ -48,7 +55,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${inter.variable} ${oswald.variable}`}>
       <body className="antialiased bg-ink text-cream">
         {/* Open-vault interior photo behind every inner page. Hidden on the homepage,
             which keeps its own vault-door background. Decorative only. */}

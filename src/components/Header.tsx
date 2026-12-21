@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getSession } from "@/lib/session";
 import { SignOutButton } from "@/components/SignOutButton";
 import { HeaderMenu } from "@/components/HeaderMenu";
+import { GreenVaultWordmark } from "@/components/GreenVaultWordmark";
 
 export async function Header() {
   const session = await getSession();
@@ -10,18 +11,15 @@ export async function Header() {
   const signedIn = Boolean(user);
 
   return (
-    <header className="border-b border-line bg-ink/80 backdrop-blur-md sticky top-0 z-40">
-      <div className="mx-auto max-w-6xl px-4 py-4 flex items-center gap-3 min-h-[76px]">
+    <header className="site-header">
+      <div className="site-header-inner">
         <HeaderMenu className="md:hidden">
           <NavLinks isOwner={isOwner} signedIn={signedIn} />
         </HeaderMenu>
-        <Link href="/" className="font-display text-xl sm:text-2xl font-extrabold tracking-tight leading-none">
-          Green Vault, NJ
+        <Link href="/" className="site-header-mark" aria-label="Green Vault home">
+          <GreenVaultWordmark size="header" />
         </Link>
-        <nav
-          className="ml-auto hidden md:flex items-center gap-7 text-sm"
-          aria-label="Main"
-        >
+        <nav className="site-header-nav" aria-label="Main">
           <NavLinks isOwner={isOwner} signedIn={signedIn} />
         </nav>
       </div>
@@ -41,6 +39,12 @@ function NavLinks({
       <Link href="/" className="bubble-nav">
         Home
       </Link>
+      <Link href="/reviews" className="bubble-nav">
+        The Vault
+      </Link>
+      <Link href="/portal/submit" className="bubble-nav">
+        Add a review
+      </Link>
       {signedIn ? (
         <Link href="/portal" className="bubble-nav">
           My portal
@@ -50,12 +54,6 @@ function NavLinks({
           Sign up
         </Link>
       )}
-      <Link href="/reviews" className="bubble-nav">
-        The Vault
-      </Link>
-      <Link href="/portal/submit" className="bubble-nav">
-        Add a review
-      </Link>
       {isOwner ? (
         <>
           <Link href="/moderation" className="bubble-nav">

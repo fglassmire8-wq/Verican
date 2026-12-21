@@ -13,9 +13,9 @@ export function HomeReviewColumn() {
   if (!teasersVisible.length) return null;
 
   return (
-    <div className="home-review-column">
+    <div className="home-review-column home-teaser-block">
       <div className="mb-4 flex items-baseline justify-between gap-4">
-        <h2 className="font-display text-2xl text-cream">From The Vault</h2>
+        <h3 className="font-display text-xl text-cream">From The Vault</h3>
         <Link href="/reviews" className="text-sm text-gold hover:text-gold-bright">
           See all of The Vault
         </Link>
