@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { formatDate, formatPrice, isTrustedReview, verdictLabel } from "@/lib/utils";
 import { LikeButton } from "@/components/LikeButton";
 import { ReviewComments } from "@/components/ReviewComments";
@@ -41,6 +42,7 @@ type ReviewCardProps = {
   previewPhoto?: PreviewPhoto | null;
   comments?: PublicReviewComment[];
   canComment?: boolean;
+  editHref?: string | null;
 };
 
 export function ReviewCard({
@@ -53,6 +55,7 @@ export function ReviewCard({
   previewPhoto = null,
   comments,
   canComment = false,
+  editHref = null,
 }: ReviewCardProps) {
   const trusted = isTrustedReview(review.status, review.user);
   const liked = currentUserId
@@ -83,13 +86,25 @@ export function ReviewCard({
           <p className="text-sm text-cream mt-2">Purchased {formatDate(review.createdAt)}</p>
           </div>
         </div>
-        <span
-          className={`text-sm tracking-[0.16em] uppercase ${
-            review.verdict === "BUY" ? "text-buy" : "text-dont"
-          }`}
-        >
-          {verdictLabel(review.verdict)}
-        </span>
+        <div className="flex flex-col items-end gap-2">
+          {review.verdict === "BUY" || review.verdict === "DONT_BUY" ? (
+            <span
+              className={`text-sm tracking-[0.16em] uppercase ${
+                review.verdict === "BUY" ? "text-buy" : "text-dont"
+              }`}
+            >
+              {verdictLabel(review.verdict)}
+            </span>
+          ) : null}
+          {editHref ? (
+            <Link
+              href={editHref}
+              className="border border-gold px-3 py-1.5 text-xs tracking-[0.12em] uppercase text-gold hover:bg-gold hover:text-ink"
+            >
+              Edit review
+            </Link>
+          ) : null}
+        </div>
       </div>
 
       {review.notes.trim() ? (
@@ -109,16 +124,26 @@ export function ReviewCard({
           </dd>
         </div>
         ) : null}
+        {review.amount.trim() || review.priceCents > 0 || review.pricePerGramCents != null ? (
         <div>
           <dt className="uppercase tracking-widest text-[10px] text-gold">Amount / price</dt>
           <dd>
-            {review.amount} · {formatPrice(review.priceCents, review.currency)}
-            {review.priceIncludesTax ? " out the door" : " plus tax"}
-            {review.pricePerGramCents != null
-              ? ` · ${formatPrice(review.pricePerGramCents, review.currency)}/g`
-              : ""}
+            {[
+              review.amount.trim() || null,
+              review.priceCents > 0
+                ? `${formatPrice(review.priceCents, review.currency)}${
+                    review.priceIncludesTax ? " out the door" : " plus tax"
+                  }`
+                : null,
+              review.pricePerGramCents != null
+                ? `${formatPrice(review.pricePerGramCents, review.currency)}/g`
+                : null,
+            ]
+              .filter(Boolean)
+              .join(" · ")}
           </dd>
         </div>
+        ) : null}
         {review.harvestDate ? (
           <div>
             <dt className="uppercase tracking-widest text-[10px] text-gold">Label harvest</dt>

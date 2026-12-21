@@ -48,6 +48,7 @@ export default async function AdminReviewDetailPage({
             review={{
               ...review,
               createdAt: review.createdAt.toISOString(),
+              photoOnly: review.photoOnly,
             }}
           />
         </div>
