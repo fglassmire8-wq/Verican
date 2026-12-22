@@ -4,8 +4,8 @@
  * Matched case-insensitively as substrings. Each fragment is specific to a
  * crawler: ordinary browser user agents (Chrome, Safari, Firefox, Edge,
  * Yandex Browser, the DuckDuckGo browser, Sogou's browser) do not contain them.
- * This does not verify crawler IP ranges — the age gate is a confirmation
- * interstitial, and the check only decides whether to skip that redirect.
+ * This does not verify crawler IP ranges. Public pages are served to every
+ * user agent; the client age-gate popup uses this list to skip known crawlers.
  */
 const SEARCH_CRAWLER_MARKERS = [
   // Google Search, image/news/video bots, Search Console, and Google's other fetchers.
