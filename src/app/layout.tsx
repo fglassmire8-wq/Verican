@@ -29,6 +29,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(CANONICAL_SITE_ORIGIN),
+    verification: { google: "hlmBa3KT28pmkNZWQhghrpmlBmUq0sBjC6y0mVNMBi8" },
     title: {
       default: SITE_TITLE,
       template: `%s · ${SITE_NAME}`,
