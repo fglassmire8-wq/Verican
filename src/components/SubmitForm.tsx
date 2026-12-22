@@ -4,12 +4,14 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { PRODUCT_CATEGORIES } from "@/lib/categories";
 import { CoaField } from "@/components/CoaField";
+import { ReviewPhotoPicker } from "@/components/ReviewPhotoPicker";
+import { MAX_REVIEW_PHOTOS, appendPhotoFiles } from "@/lib/review-photos";
 
 export function SubmitForm() {
   const router = useRouter();
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
-  const [photoCount, setPhotoCount] = useState(0);
+  const [photos, setPhotos] = useState<File[]>([]);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -17,6 +19,7 @@ export function SubmitForm() {
     setError("");
     const form = event.currentTarget;
     const data = new FormData(form);
+    appendPhotoFiles(data, photos);
     const res = await fetch("/api/reviews", { method: "POST", body: data });
     const json = await res.json().catch(() => ({}));
     setPending(false);
@@ -168,22 +171,17 @@ export function SubmitForm() {
         />
       </label>
 
-      <label className="block text-sm">
+      <div className="block text-sm">
         <span className="text-[11px] uppercase tracking-[0.2em] text-gold">Photos (multiple)</span>
-        <input
-          name="photos"
-          type="file"
-          accept="image/jpeg,image/png,image/webp"
-          multiple
-          onChange={(event) => setPhotoCount(event.currentTarget.files?.length ?? 0)}
-          className="mt-1 w-full bg-panel border border-line px-3 py-3 file:mr-4 file:border-0 file:bg-gold file:text-ink file:px-3 file:py-1.5 file:text-xs file:uppercase file:tracking-widest"
+        <ReviewPhotoPicker
+          files={photos}
+          onChange={setPhotos}
+          maxCount={MAX_REVIEW_PHOTOS}
+          disabled={pending}
+          onError={setError}
+          hint="Up to 8 images, 10MB each, JPEG / PNG / WebP. Stored on this server's disk (see README for deploy limits)."
         />
-        <span className="block mt-1 text-xs text-muted">
-          Up to 8 images, 10MB each, JPEG / PNG / WebP. Stored on this server&apos;s
-          disk (see README for deploy limits).
-          {photoCount ? ` ${photoCount} selected.` : ""}
-        </span>
-      </label>
+      </div>
 
       <details className="border border-line bg-panel-2 p-4">
         <summary className="cursor-pointer text-sm text-gold tracking-wide">
@@ -225,10 +223,10 @@ export function SubmitForm() {
             />
           </label>
           <label className="block text-sm sm:col-span-2">
-            <span className="text-[11px] uppercase tracking-[0.2em] text-gold">Top terpene</span>
+            <span className="text-[11px] uppercase tracking-[0.2em] text-gold">Terpene percentage</span>
             <input
               name="topTerpene"
-              placeholder="trans-caryophyllene 0.79%"
+              placeholder="2.4%"
               className="mt-1 w-full bg-panel border border-line px-3 py-3 outline-none focus:border-gold"
             />
           </label>

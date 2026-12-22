@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireFounderApi } from "@/lib/admin-auth";
-import { optimizeImageForWeb } from "@/lib/optimize-image";
 import { prisma } from "@/lib/prisma";
-import { writeReviewPhoto } from "@/lib/uploads";
+import { addPhotosToReview, photoFilesFromForm } from "@/lib/review-photo-upload";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -18,32 +17,12 @@ export async function POST(request: NextRequest, context: { params: Promise<{ id
   if (!review) return NextResponse.json({ error: "Review not found." }, { status: 404 });
 
   const form = await request.formData();
-  const files = form
-    .getAll("photos")
-    .filter((item): item is File => item instanceof File && item.size > 0);
-  if (!files.length) {
-    return NextResponse.json({ error: "Choose at least one photo." }, { status: 400 });
+  const files = photoFilesFromForm(form);
+  const result = await addPhotosToReview(review, files);
+  if (!result.ok) {
+    return NextResponse.json({ error: result.error }, { status: 400 });
   }
-
-  const start = review.photos.reduce((max, photo) => Math.max(max, photo.sortOrder), -1) + 1;
-  const created = [];
-  for (let i = 0; i < files.length; i++) {
-    const file = files[i];
-    const raw = Buffer.from(await file.arrayBuffer());
-    const optimized = await optimizeImageForWeb(raw);
-    const filename = `${Date.now()}-${String(start + i).padStart(2, "0")}.${optimized.ext}`;
-    const photoPath = await writeReviewPhoto(review.id, filename, optimized.bytes);
-    const photo = await prisma.photo.create({
-      data: {
-        reviewId: review.id,
-        path: photoPath,
-        alt: `${review.product.strain} photo ${start + i + 1}`,
-        sortOrder: start + i,
-      },
-    });
-    created.push({ id: photo.id, path: photo.path, sortOrder: photo.sortOrder });
-  }
-  return NextResponse.json({ ok: true, photos: created });
+  return NextResponse.json({ ok: true, photos: result.photos });
 }
 
 export async function PATCH(request: NextRequest, context: { params: Promise<{ id: string }> }) {

@@ -45,6 +45,12 @@ export default async function AdminReviewDetailPage({
         <h2 className="font-display text-2xl">Review</h2>
         <div className="mt-4">
           <ReviewEditForm
+            labelState={review.product.labelState}
+            photos={review.photos.map((photo) => ({
+              id: photo.id,
+              path: photo.path,
+              alt: photo.alt,
+            }))}
             review={{
               ...review,
               createdAt: review.createdAt.toISOString(),
