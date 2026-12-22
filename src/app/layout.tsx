@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Inter, Oswald } from "next/font/google";
+import { AgeGateModal } from "@/components/AgeGateModal";
 import { Providers } from "@/components/Providers";
 import { CANONICAL_SITE_ORIGIN } from "@/lib/seo";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "@/lib/site";
@@ -62,6 +63,7 @@ export default function RootLayout({
             which keeps its own vault-door background. Decorative only. */}
         <div className="inner-vault-bg" aria-hidden="true" />
         <Providers>{children}</Providers>
+        <AgeGateModal />
         {/* Google Analytics 4 (gtag.js), loaded on every page. */}
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
