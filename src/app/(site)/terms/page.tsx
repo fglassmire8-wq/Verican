@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { canonicalAlternates } from "@/lib/seo";
 import { CONTACT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Terms",
   description:
     "Green Vault is a 21+ independent review site. Not a store. User opinions only. New Jersey first. No cannabis sales and no promised dollar payout.",
+  alternates: canonicalAlternates("/terms"),
 };
 
 export default function TermsPage() {

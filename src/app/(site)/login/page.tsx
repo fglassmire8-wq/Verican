@@ -5,10 +5,14 @@ import { redirect } from "next/navigation";
 import { LoginForm } from "@/components/LoginForm";
 import { publicUrl } from "@/lib/public-origin";
 import { isGoogleAuthEnabled } from "@/lib/google-auth";
+import { canonicalAlternates } from "@/lib/seo";
 import { getSession } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Sign in" };
+export const metadata = {
+  title: "Sign in",
+  alternates: canonicalAlternates("/login"),
+};
 
 export default async function LoginPage() {
   const session = await getSession();

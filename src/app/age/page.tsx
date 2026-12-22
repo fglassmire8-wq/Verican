@@ -1,10 +1,12 @@
 import Link from "next/link";
+import { canonicalAlternates } from "@/lib/seo";
 import { safeInternalPath } from "@/lib/site";
 
 export const metadata = {
   title: "Welcome — please confirm your age",
   description:
     "Green Vault is an independent cannabis review site for adults 21 and older. Not a store. Green Vault does not sell cannabis.",
+  alternates: canonicalAlternates("/age"),
 };
 
 export default async function AgePage({

@@ -6,9 +6,15 @@ import { JoinForm } from "@/components/JoinForm";
 import { publicUrl } from "@/lib/public-origin";
 import { getSession } from "@/lib/session";
 import { isGoogleAuthEnabled } from "@/lib/google-auth";
+import { canonicalAlternates } from "@/lib/seo";
 import { CONTACT_EMAIL } from "@/lib/site";
 
-export const metadata = { title: "Affiliate Program" };
+export const metadata = {
+  title: "Affiliate Program",
+  description:
+    "Apply to become a Green Vault affiliate or join as a member. Independent 21+ cannabis reviews. Not a store. Green Vault does not sell cannabis.",
+  alternates: canonicalAlternates("/affiliate"),
+};
 export const dynamic = "force-dynamic";
 
 export default async function AffiliatePage() {

@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { canonicalAlternates } from "@/lib/seo";
 import { CONTACT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy",
   description:
     "What Green Vault stores: an age confirmation, your account, and the reviews you choose to post. 21+ only. Not a store. No cannabis sales.",
+  alternates: canonicalAlternates("/privacy"),
 };
 
 export default function PrivacyPage() {
