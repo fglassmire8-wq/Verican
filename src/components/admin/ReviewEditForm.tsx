@@ -3,6 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { halvesToStars } from "@/lib/rating";
+import { LabelStateField } from "@/components/LabelStateField";
+import { ReviewPhotoUploader } from "@/components/ReviewPhotoUploader";
 import { ReviewCoaEditor } from "@/components/admin/ReviewCoaEditor";
 
 const STATUSES = [
@@ -14,6 +16,8 @@ const STATUSES = [
 
 export function ReviewEditForm({
   review,
+  photos,
+  labelState,
 }: {
   review: {
     id: string;
@@ -37,6 +41,8 @@ export function ReviewEditForm({
     photoOnly?: boolean;
     store: { name: string; city: string; state: string } | null;
   };
+  photos: { id: string; path: string; alt: string }[];
+  labelState: string | null;
 }) {
   const router = useRouter();
   const [error, setError] = useState("");
@@ -73,6 +79,7 @@ export function ReviewEditForm({
         storeName: form.get("storeName"),
         storeCity: form.get("storeCity"),
         storeState: form.get("storeState"),
+        labelState: form.get("labelState"),
       }),
     });
     const json = (await res.json().catch(() => null)) as { error?: string } | null;
@@ -93,6 +100,7 @@ export function ReviewEditForm({
         .slice(0, 16);
 
   return (
+    <>
     <form onSubmit={onSubmit} className="space-y-4">
       <label className="block text-sm">
         <span className="text-[11px] uppercase tracking-[0.16em] text-gold">Notes</span>
@@ -180,8 +188,8 @@ export function ReviewEditForm({
         </label>
       </div>
       <label className="block text-sm">
-        <span className="text-[11px] uppercase tracking-[0.16em] text-gold">Top terpenes / lab notes</span>
-        <input name="topTerpene" defaultValue={review.topTerpene ?? ""} className="mt-1 w-full bg-panel border border-line px-3 py-2" />
+        <span className="text-[11px] uppercase tracking-[0.16em] text-gold">Terpene percentage</span>
+        <input name="topTerpene" defaultValue={review.topTerpene ?? ""} placeholder="2.4%" className="mt-1 w-full bg-panel border border-line px-3 py-2" />
       </label>
       <label className="block text-sm">
         <span className="text-[11px] uppercase tracking-[0.16em] text-gold">Batch ID (from the back of the package)</span>
@@ -190,6 +198,7 @@ export function ReviewEditForm({
           Use the batch/lot number, not the 1A4… state tracking ID.
         </span>
       </label>
+      <LabelStateField labelState={labelState} />
       <ReviewCoaEditor
         reviewId={review.id}
         coaUrl={review.coaUrl}
@@ -201,5 +210,7 @@ export function ReviewEditForm({
         {pending ? "Saving…" : "Save review"}
       </button>
     </form>
+    <ReviewPhotoUploader reviewId={review.id} photos={photos} />
+    </>
   );
 }

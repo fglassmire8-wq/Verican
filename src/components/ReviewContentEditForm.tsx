@@ -1,11 +1,16 @@
 "use client";
 
 import { useState } from "react";
+import { LabelStateField } from "@/components/LabelStateField";
+import { ReviewPhotoUploader } from "@/components/ReviewPhotoUploader";
 import { halvesToStars } from "@/lib/rating";
 
 export function ReviewContentEditForm({
   review,
   productSlug,
+  photos,
+  isOwner,
+  labelState,
 }: {
   review: {
     id: string;
@@ -27,6 +32,9 @@ export function ReviewContentEditForm({
     store: { name: string; city: string; state: string } | null;
   };
   productSlug: string;
+  photos: { id: string; path: string; alt: string }[];
+  isOwner: boolean;
+  labelState: string | null;
 }) {
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
@@ -62,6 +70,7 @@ export function ReviewContentEditForm({
         storeName: form.get("storeName"),
         storeCity: form.get("storeCity"),
         storeState: form.get("storeState"),
+        ...(isOwner ? { labelState: form.get("labelState") } : {}),
       }),
     });
     const json = (await res.json().catch(() => null)) as { error?: string } | null;
@@ -83,6 +92,7 @@ export function ReviewContentEditForm({
         .slice(0, 16);
 
   return (
+    <>
     <form onSubmit={onSubmit} className="space-y-4">
       <label className="block text-sm">
         <span className="text-[11px] uppercase tracking-[0.16em] text-gold">Written review</span>
@@ -230,10 +240,11 @@ export function ReviewContentEditForm({
         </label>
       </div>
       <label className="block text-sm">
-        <span className="text-[11px] uppercase tracking-[0.16em] text-gold">Top terpenes / lab notes</span>
+        <span className="text-[11px] uppercase tracking-[0.16em] text-gold">Terpene percentage</span>
         <input
           name="topTerpene"
           defaultValue={review.topTerpene ?? ""}
+          placeholder="2.4%"
           className="mt-1 w-full bg-panel border border-line px-3 py-2"
         />
       </label>
@@ -246,6 +257,7 @@ export function ReviewContentEditForm({
           className="mt-1 w-full bg-panel border border-line px-3 py-2"
         />
       </label>
+      {isOwner ? <LabelStateField labelState={labelState} /> : null}
       {error ? <p className="text-sm text-dont">{error}</p> : null}
       {saved ? <p className="text-sm text-gold-bright">Saved.</p> : null}
       <div className="flex flex-wrap gap-3">
@@ -264,5 +276,7 @@ export function ReviewContentEditForm({
         </a>
       </div>
     </form>
+    <ReviewPhotoUploader reviewId={review.id} photos={photos} />
+    </>
   );
 }

@@ -3,6 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ConfirmButton } from "@/components/admin/ConfirmButton";
+import { ReviewPhotoPicker } from "@/components/ReviewPhotoPicker";
+import { MAX_REVIEW_PHOTOS, remainingReviewPhotoSlots } from "@/lib/review-photos";
 
 export function ProductPhotoEditor({
   reviewId,
@@ -14,17 +16,19 @@ export function ProductPhotoEditor({
   const router = useRouter();
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
+  const [files, setFiles] = useState<File[]>([]);
+  const remaining = remainingReviewPhotoSlots(photos.length);
 
   async function onUpload(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = event.currentTarget;
-    const data = new FormData(form);
-    if (![...data.getAll("photos")].some((item) => item instanceof File && item.size > 0)) {
+    if (!files.length) {
       setError("Choose at least one photo.");
       return;
     }
     setPending(true);
     setError("");
+    const data = new FormData();
+    for (const file of files) data.append("photos", file);
     const res = await fetch(`/api/admin/reviews/${reviewId}/photos`, { method: "POST", body: data });
     const json = (await res.json().catch(() => null)) as { error?: string } | null;
     setPending(false);
@@ -32,7 +36,7 @@ export function ProductPhotoEditor({
       setError(json?.error || "Upload failed.");
       return;
     }
-    form.reset();
+    setFiles([]);
     router.refresh();
   }
 
@@ -85,21 +89,24 @@ export function ProductPhotoEditor({
       </p>
       {error ? <p className="mt-3 text-sm text-dont">{error}</p> : null}
 
-      <form onSubmit={onUpload} className="mt-4 flex flex-wrap items-end gap-3">
-        <label className="block text-sm">
-          <span className="text-[11px] uppercase tracking-[0.12em] text-gold">Add photos</span>
-          <input
-            type="file"
-            name="photos"
-            accept="image/jpeg,image/png,image/webp"
-            multiple
-            className="mt-1 block text-sm"
-          />
-        </label>
+      <form onSubmit={onUpload} className="mt-4">
+        <p className="text-[11px] uppercase tracking-[0.12em] text-gold">Add photos</p>
+        <ReviewPhotoPicker
+          files={files}
+          onChange={setFiles}
+          maxCount={remaining}
+          disabled={pending}
+          onError={setError}
+          hint={
+            remaining
+              ? `JPEG / PNG / WebP, 10MB each. ${remaining} of ${MAX_REVIEW_PHOTOS} slots left.`
+              : `This review already has ${MAX_REVIEW_PHOTOS} photos.`
+          }
+        />
         <button
           type="submit"
-          disabled={pending}
-          className="border border-gold bg-gold text-ink px-4 py-2 text-sm disabled:opacity-60"
+          disabled={pending || remaining === 0}
+          className="mt-3 border border-gold bg-gold text-ink px-4 py-2 text-sm disabled:opacity-60"
         >
           {pending ? "Uploading…" : "Add photos"}
         </button>

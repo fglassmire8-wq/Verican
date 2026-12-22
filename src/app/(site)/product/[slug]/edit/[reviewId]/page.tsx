@@ -29,6 +29,7 @@ export default async function ProductReviewEditPage({
     include: {
       store: true,
       product: true,
+      photos: { orderBy: { sortOrder: "asc" } },
     },
   });
   if (!review || review.product.slug !== slug) notFound();
@@ -39,11 +40,18 @@ export default async function ProductReviewEditPage({
       <p className="text-[11px] uppercase tracking-[0.12em] text-gold">Edit review</p>
       <h1 className="font-display text-4xl mt-2">{review.product.strain}</h1>
       <p className="mt-2 text-sm text-muted">
-        Update the written review for this product. Photos stay on the product page.
+        Update the written review and add more photos for this product.
       </p>
       <div className="mt-8">
         <ReviewContentEditForm
           productSlug={slug}
+          isOwner={session.user.role === "OWNER"}
+          labelState={review.product.labelState}
+          photos={review.photos.map((photo) => ({
+            id: photo.id,
+            path: photo.path,
+            alt: photo.alt,
+          }))}
           review={{
             ...review,
             createdAt: review.createdAt.toISOString(),

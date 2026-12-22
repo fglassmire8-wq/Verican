@@ -7,10 +7,15 @@ import { parseCategory } from "@/lib/categories";
 import { isTrustedAffiliate, slugify } from "@/lib/utils";
 import { applySubmittedBatchId, normalizeBatchId } from "@/lib/batch-id";
 import { checkCoaUpload, writeReviewCoa } from "@/lib/coa";
+import {
+  ALLOWED_REVIEW_PHOTO_TYPES,
+  MAX_REVIEW_PHOTO_BYTES,
+  MAX_REVIEW_PHOTOS,
+} from "@/lib/review-photos";
 
-const MAX_PHOTOS = 8;
-const MAX_BYTES = 10 * 1024 * 1024;
-const ALLOWED = new Set(["image/jpeg", "image/png", "image/webp", "image/jpg"]);
+const MAX_PHOTOS = MAX_REVIEW_PHOTOS;
+const MAX_BYTES = MAX_REVIEW_PHOTO_BYTES;
+const ALLOWED = ALLOWED_REVIEW_PHOTO_TYPES;
 
 export async function POST(request: Request) {
   const session = await getSession();

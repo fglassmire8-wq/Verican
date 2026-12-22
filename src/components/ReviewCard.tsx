@@ -170,7 +170,7 @@ export function ReviewCard({
         ) : null}
         {review.topTerpene ? (
           <div className="sm:col-span-2">
-            <dt className="uppercase tracking-widest text-[10px] text-gold">Top terpene</dt>
+            <dt className="uppercase tracking-widest text-[10px] text-gold">Terpene percentage</dt>
             <dd>{review.topTerpene}</dd>
           </div>
         ) : null}

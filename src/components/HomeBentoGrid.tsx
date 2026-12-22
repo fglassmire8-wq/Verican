@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CatalogImage } from "@/components/CatalogImage";
 import type { HomepageCoverPhoto, HomepageVaultStats } from "@/lib/homepage-stats";
 
-function ArrowBadge({ tone }: { tone: "green" | "cyan" | "pink" | "purple" }) {
+function ArrowBadge({ tone }: { tone: "green" | "cyan" | "red" | "blue" }) {
   return (
     <span className={`home-bento-arrow home-bento-arrow-${tone}`} aria-hidden="true">
       ›
@@ -73,8 +73,8 @@ export function HomeBentoGrid({
         </p>
       </Link>
 
-      <Link href="/portal/submit" className="home-bento-card home-bento-pink">
-        <ArrowBadge tone="pink" />
+      <Link href="/portal/submit" className="home-bento-card home-bento-red">
+        <ArrowBadge tone="red" />
         <div className="home-bento-shot">
           {reviewPhoto ? (
             <CatalogImage
@@ -92,8 +92,8 @@ export function HomeBentoGrid({
         <p className="home-bento-copy">Post real photos and honest notes from what you bought.</p>
       </Link>
 
-      <Link href={portalHref} className="home-bento-card home-bento-purple">
-        <ArrowBadge tone="purple" />
+      <Link href={portalHref} className="home-bento-card home-bento-blue">
+        <ArrowBadge tone="blue" />
         <div className="home-bento-orbs" aria-hidden="true">
           <span className="home-bento-orb home-bento-orb-1 home-bento-orb-vault" />
           <span className="home-bento-orb home-bento-orb-2 home-bento-orb-interior" />
