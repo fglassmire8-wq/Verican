@@ -16,6 +16,8 @@ import { ReviewCard } from "@/components/ReviewCard";
 import { ReviewCoaLink } from "@/components/ReviewCoaLink";
 import { getVisitorStats } from "@/lib/review-ratings";
 import { canEditReview, reviewEditPath } from "@/lib/review-edit";
+import { buildProductJsonLd, serializeJsonLd } from "@/lib/product-jsonld";
+import { canonicalAlternates } from "@/lib/seo";
 import type { Metadata } from "next";
 
 function publicComments(
@@ -66,6 +68,7 @@ export async function generateMetadata({
   return {
     title,
     description,
+    alternates: canonicalAlternates(`/product/${product.slug}`),
     openGraph: {
       title,
       description,
@@ -164,9 +167,26 @@ export default async function ProductPage({
         ),
       )
     : [];
+  const jsonLd = serializeJsonLd(
+    buildProductJsonLd({
+      slug: product.slug,
+      strain: product.strain,
+      brandName: product.brand.name,
+      imagePath: uniquePhotos[0]?.path ?? null,
+      reviews: product.reviews.map((review) => ({
+        status: review.status,
+        photoOnly: review.photoOnly,
+        notes: review.notes,
+        rating: review.rating,
+        createdAt: review.createdAt,
+        user: { name: review.user.name },
+      })),
+    }),
+  );
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <h1 className="font-display text-4xl sm:text-5xl">{product.strain}</h1>
       <p className="mt-2 text-muted text-sm">
         {categoryLabel(product.category)}

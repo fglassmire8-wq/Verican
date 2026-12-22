@@ -4,8 +4,25 @@ import { ReviewThumbCard } from "@/components/ReviewThumbCard";
 import { PRODUCT_CATEGORIES, parseCategory } from "@/lib/categories";
 import { LABEL_STATES, labelStateSlug, parseLabelState } from "@/lib/label-state";
 import { prisma } from "@/lib/prisma";
+import { canonicalAlternates } from "@/lib/seo";
 
-export const metadata = { title: "The Vault" };
+const REVIEWS_TITLE = "The Vault";
+const REVIEWS_DESCRIPTION =
+  "Every approved public review on Green Vault, newest first. Browse flower, vape, and edible reviews grouped by the state printed on the product label. Independent 21+ opinions. Not a store.";
+
+export const metadata = {
+  title: REVIEWS_TITLE,
+  description: REVIEWS_DESCRIPTION,
+  alternates: canonicalAlternates("/reviews"),
+  openGraph: {
+    title: `${REVIEWS_TITLE} · Green Vault`,
+    description: REVIEWS_DESCRIPTION,
+  },
+  twitter: {
+    title: `${REVIEWS_TITLE} · Green Vault`,
+    description: REVIEWS_DESCRIPTION,
+  },
+};
 export const dynamic = "force-dynamic";
 
 type StateScope = "nj" | "pa" | "unconfirmed" | null;

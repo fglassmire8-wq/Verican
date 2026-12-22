@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getSiteOrigin } from "@/lib/site";
+import { CANONICAL_SITE_ORIGIN } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -10,6 +10,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/api/", "/portal", "/moderation", "/dashboard", "/submit"],
     },
-    sitemap: `${getSiteOrigin()}/sitemap.xml`,
+    sitemap: `${CANONICAL_SITE_ORIGIN}/sitemap.xml`,
   };
 }

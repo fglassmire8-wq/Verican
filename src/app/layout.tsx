@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Inter, Oswald } from "next/font/google";
 import { Providers } from "@/components/Providers";
-import { getSiteOrigin, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "@/lib/site";
+import { CANONICAL_SITE_ORIGIN } from "@/lib/seo";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "@/lib/site";
 import "./globals.css";
 
 // Google Analytics 4 measurement ID for greenvaultnj.com.
@@ -22,13 +23,12 @@ const oswald = Oswald({
   display: "swap",
 });
 
-// Per request so a Railway domain (or a later custom domain in NEXTAUTH_URL)
-// is the share-image origin. A build-time value would stick as localhost.
+// Per request so share tags stay aligned with the live catalog.
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
-    metadataBase: new URL(getSiteOrigin()),
+    metadataBase: new URL(CANONICAL_SITE_ORIGIN),
     title: {
       default: SITE_TITLE,
       template: `%s · ${SITE_NAME}`,

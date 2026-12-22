@@ -7,9 +7,13 @@ import { HomeReviewsProvider } from "@/components/HomeReviewsProvider";
 import { getHomepageWrittenReviewPools } from "@/lib/homepage-reviews";
 import { getHomepageVaultStats } from "@/lib/homepage-stats";
 import { vaultStatusLabel } from "@/lib/homepage-status";
+import { canonicalAlternates } from "@/lib/seo";
 import { getSession } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
+export const metadata = {
+  alternates: canonicalAlternates("/"),
+};
 
 export default async function HomePage() {
   const [session, pools, stats] = await Promise.all([
