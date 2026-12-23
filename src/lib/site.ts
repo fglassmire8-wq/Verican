@@ -10,7 +10,7 @@ export const SITE_TITLE = "Green Vault — Independent cannabis reviews";
 export const SITE_DESCRIPTION =
   "Independent 21+ cannabis review site. Check a photo and an honest review before you buy at a New Jersey dispensary. Not a store. Green Vault does not sell cannabis. Reviews are user opinions.";
 
-export const CONTACT_EMAIL = "vericannprez@gmail.com";
+export const CONTACT_EMAIL = "greenvaultnj@gmail.com";
 
 /** Browser-facing origin. Runtime env wins so a later custom domain does not need a code change. */
 export function getSiteOrigin(): string {
